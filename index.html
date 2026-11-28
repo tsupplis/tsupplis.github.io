@@ -22,7 +22,8 @@
     a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     a[href^="https://github.com/"] { --repo-mark: url("images/github-mark.svg"); }
     a[href^="https://gitlab.com/"] { --repo-mark: url("images/gitlab-mark.svg"); }
-    a:is([href^="https://github.com/"], [href^="https://gitlab.com/"])::before {
+    a.project-website { --repo-mark: url("images/globe.svg"); }
+    a:is([href^="https://github.com/"], [href^="https://gitlab.com/"], .project-website)::before {
       content: "";
       display: inline-block;
       width: .9em;
@@ -170,7 +171,7 @@
           <dd>Daniel Serpell’s emulator runs DOS command-line programs in a Linux terminal.</dd>
         </div>
         <div>
-          <dt><a href="http://www.hampa.ch/pce/pce-ibmpc.html">PCE/ibmpc</a></dt>
+          <dt><a class="project-website" href="http://www.hampa.ch/pce/pce-ibmpc.html">PCE/ibmpc</a></dt>
           <dd>Hampa Hug’s IBM PC emulator boots CP/M-86 and DOS disk images.</dd>
         </div>
         <div>
