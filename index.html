@@ -82,8 +82,8 @@
   <main>
     <header>
       <h1><span>Preserving</span> <span>Microcomputer</span> OSes</h1>
-      <p>A small tribute to Microsoft, Digital Research, IBM, and companies that helped shape the early microcomputer era.</p>
-      <p>Microsoft opened the source to early PC/MS-DOS and GW-BASIC, and CP/M sources are available too. The fun is keeping these systems true to their roots while making them easier to build, change, and run in the 2020s, with Y2K fixes and support for newer hardware and emulators.</p>
+      <p>A small tribute to Microsoft, Digital Research, IBM, and everyone else who helped shape the early microcomputer era.</p>
+      <p>Microsoft released the source code for early versions of MS-DOS and for GW-BASIC. CP/M source code is available too. Part of the fun is keeping these systems true to their roots while making them easier to build and modify. Y2K fixes and support for newer hardware and emulators help keep them running today.</p>
       <img class="boot-prompt" src="images/cpm86-boot-prompt.png" width="1360" height="1048"
            alt="CP/M-86 1.1 boots on an IBM PC XT, lists 640 KB of memory, and returns to the D&gt; prompt after reading the BIOS clock.">
     </header>
@@ -98,7 +98,7 @@
       </div>
       <h3>Write software</h3>
       <div class="pointers">
-        <a href="https://github.com/tsupplis/cpm86-crossdev#using-the-tools">Cross software development</a>
+        <a href="https://github.com/tsupplis/cpm86-crossdev#using-the-tools">Cross-development tools</a>
         <a href="https://github.com/tsupplis/cpm86-msbasic">BASIC for CP/M-86 and DOS</a>
       </div>
     </nav>
@@ -124,7 +124,7 @@
         </figure>
         <figure>
           <a href="images/msdos40-mem.png" aria-label="View full-size MEM report"><img loading="lazy" src="images/msdos40-mem.png" alt="MEM reports 615K of conventional memory and 4,096K of extended memory free"></a>
-          <figcaption>MEM memory report <span>· MS-DOS 4.01N</span></figcaption>
+          <figcaption>Memory report from MEM <span>· MS-DOS 4.01N</span></figcaption>
         </figure>
         <figure>
           <a href="images/pcdos11-turbo.png" aria-label="View full-size Turbo Pascal startup screen"><img loading="lazy" src="images/pcdos11-turbo.png" alt="Borland Turbo Pascal asks whether to include error messages"></a>
@@ -191,7 +191,7 @@
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-kernel">cpm86-kernel</a></dt>
-          <dd>This rebuild of CP/M-86 1.1 brings Y2K fixes to the IBM PC and XT. On a V20 or V30, the CP/M-816 variant also runs 8-bit CP/M programs.</dd>
+          <dd>This rebuild of CP/M-86 1.1 brings Y2K fixes to the IBM PC and XT. On a V20 or V30, the CP/M-816 variant also runs 8-bit CP/M programs on larger hard drives.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/ccpm86-kernel">ccpm86-kernel</a></dt>
@@ -199,7 +199,7 @@
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cdos41-kernel">cdos41-kernel</a></dt>
-          <dd>This project reconstructs Concurrent DOS from the 4.1 OEM sources and incorporates fixes from the European 4.11 release. Its disk images let you explore a multitasking system that reads both CP/M and DOS floppies.</dd>
+          <dd>This project reconstructs Concurrent DOS from the 4.1 OEM sources and combines fixes from the European 4.11 release with further repairs and enhancements. Its disk images let you explore a multitasking system that reads both CP/M and DOS floppies.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/pcdos11-hacking">pcdos11-hacking</a></dt>
@@ -207,7 +207,7 @@
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/msdos40-kernel">msdos40-kernel</a></dt>
-          <dd>MS-DOS 4.01N rebuilds MS-DOS 4.01 on Unix with the original tools. Boot it on a PC or in an emulator and use <code>MEM</code> to see how much conventional memory is free for programs.</dd>
+          <dd>MS-DOS 4.01N is built on Unix with the original MS-DOS 4.01 tools and recreates features from MS-DOS 5.0. Boot it on a PC or in an emulator, then use <code>MEM</code> to check available memory or try the rebuilt interpreter modeled on GW-BASIC 3.23.</dd>
         </div>
       </dl>
       <h3>Development tools</h3>
@@ -234,7 +234,7 @@
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-make">cpm86-make</a></dt>
-          <dd>Run incremental builds on CP/M-86 1.1, Concurrent CP/M-86, and Concurrent DOS 4.1. It queues commands through SUBMIT on CP/M-86 1.1 and launches them directly on the concurrent systems.</dd>
+          <dd>Run incremental builds on CP/M-86 1.1, Concurrent CP/M-86, and Concurrent DOS 4.1. The tool queues commands through SUBMIT on CP/M-86 1.1 and launches them directly on the concurrent systems.</dd>
         </div>
       </dl>
       <h3>Applications and examples</h3>
@@ -257,7 +257,7 @@
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-menu">cpm86-menu</a></dt>
-          <dd>Launch programs and SUBMIT scripts from a keyboard menu on CP/M-86. On Concurrent CP/M-86 the menu stays resident and returns to your selection when the program exits.</dd>
+          <dd>Launch programs and SUBMIT scripts from a keyboard menu on CP/M-86. On Concurrent CP/M-86, the menu stays resident and returns to your selection when the program exits.</dd>
         </div>
       </dl>
     </section>
