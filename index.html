@@ -32,10 +32,11 @@
       background-color: currentColor;
       mask: var(--repo-mark) center / contain no-repeat;
     }
-    header { position: relative; isolation: isolate; padding: clamp(3rem, 7vw, 6rem) 0; }
-    .hardware { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 65%; height: 100%;
-      object-fit: cover; filter: grayscale(1) contrast(1.2);
-      mask-image: linear-gradient(to right, transparent, #000 65%); }
+    header { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      column-gap: clamp(1rem, 4vw, 4rem); padding: clamp(3rem, 7vw, 6rem) 0; }
+    header h1, header p { grid-column: 1; }
+    .boot-prompt { grid-column: 2; grid-row: 1 / 4; align-self: center; display: block;
+      width: 100%; height: auto; }
     h1 { margin: 0; font-size: clamp(2.5rem, 6.4vw, 5.5rem); font-weight: 620;
       line-height: .98; letter-spacing: -.065em; }
     h1 span { display: block; }
@@ -67,9 +68,8 @@
     dt { font-weight: 600; }
     dd { margin: 0; color: var(--secondary); }
     @media (max-width: 46rem) {
-      header { padding: 2rem 0 0; }
-      .hardware { position: static; display: block; width: 100%; height: auto; max-height: 16rem;
-        margin-top: 1rem; object-fit: contain; mask-image: none; }
+      header { display: block; padding: 2rem 0; }
+      .boot-prompt { margin-top: 1.5rem; }
       .timeline { grid-template-columns: 1fr 1fr; row-gap: 1.8rem; }
       .gallery { grid-template-columns: 1fr; gap: 1.6rem; }
       dl div { grid-template-columns: 1fr; gap: .2rem; }
@@ -82,7 +82,8 @@
       <h1><span>Preserving</span> <span>Microcomputer</span> OSes</h1>
       <p>A small tribute to Microsoft, Digital Research, IBM, and companies that helped shape the early microcomputer era.</p>
       <p>Microsoft opened the source to early PC/MS-DOS and GW-BASIC, and CP/M sources are available too. The fun is keeping these systems true to their roots while making them easier to build, change, and run in the 2020s, with Y2K fixes and support for newer hardware and emulators.</p>
-      <img class="hardware" src="images/cpm86-kernel-v20mbc.png" alt="V20 MBC single-board computer from the CP/M-86 project">
+      <img class="boot-prompt" src="images/cpm86-boot-prompt.png" width="1360" height="1048"
+           alt="CP/M-86 1.1 boots on an IBM PC XT, lists 640 KB of memory, and returns to the D&gt; prompt after reading the BIOS clock.">
     </header>
     <nav aria-labelledby="pointers">
       <h2 id="pointers">Quick Pointers</h2>
