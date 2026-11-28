@@ -1,3 +1,263 @@
-<html>
-<p>Test</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore CP/M and DOS distributions, development tools and application ports.">
+  <title>Preserving Microcomputer OSes</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #fff;
+      background: #050505;
+      --line: #393939;
+      --secondary: #c7c7c7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 82rem; margin: auto; padding: 0 clamp(1rem, 5vw, 4rem) 5rem; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    a[href^="https://github.com/"] { --repo-mark: url("images/github-mark.svg"); }
+    a[href^="https://gitlab.com/"] { --repo-mark: url("images/gitlab-mark.svg"); }
+    a:is([href^="https://github.com/"], [href^="https://gitlab.com/"])::before {
+      content: "";
+      display: inline-block;
+      width: .9em;
+      height: .9em;
+      margin-right: .4em;
+      vertical-align: -.08em;
+      background-color: currentColor;
+      mask: var(--repo-mark) center / contain no-repeat;
+    }
+    header { position: relative; isolation: isolate; padding: clamp(3rem, 7vw, 6rem) 0; }
+    .hardware { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 65%; height: 100%;
+      object-fit: cover; filter: grayscale(1) contrast(1.2);
+      mask-image: linear-gradient(to right, transparent, #000 65%); }
+    h1 { margin: 0; font-size: clamp(2.5rem, 6.4vw, 5.5rem); font-weight: 620;
+      line-height: .98; letter-spacing: -.065em; }
+    h1 span { display: block; }
+    header p { max-width: 27rem; margin: 1.5rem 0 0; font-size: 1.15rem; line-height: 1.5; }
+    nav, section { border-top: 1px solid var(--line); padding: 1.8rem 0 2.5rem; }
+    h2 { margin: 0 0 1.2rem; font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -.045em; }
+    .pointers { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .pointers a { padding: .7rem 1.1rem; border-radius: 2rem; border: 1px solid #666;
+      background: #121212; text-decoration: none; }
+    .pointers a:hover { color: #111; background: #fff; }
+    .timeline, .gallery { display: grid; gap: 1rem; }
+    .timeline { grid-template-columns: repeat(4, 1fr); padding: 0; margin: 0; list-style: none; }
+    .timeline li { position: relative; padding-top: 1.2rem; border-top: 1px solid #777;
+      color: var(--secondary); line-height: 1.5; }
+    .timeline li::before { content: ""; position: absolute; top: -.28rem; left: 0;
+      width: .5rem; height: .5rem; background: white; border-radius: 50%; }
+    .timeline strong { display: block; font-size: 1.35rem; letter-spacing: -.04em; color: white; }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery figure { margin: 0; }
+    .gallery a { display: block; }
+    figcaption { font-weight: 600; }
+    figcaption span { font-weight: 400; color: var(--secondary); }
+    .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain;
+      border: 1px solid var(--line); background: #101010; margin-bottom: .75rem; }
+    h3 { font-size: 1.25rem; letter-spacing: -.03em; margin: 2.5rem 0 .6rem; }
+    dl { margin: 0; border-top: 1px solid #777; }
+    dl div { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 1rem;
+      padding: .8rem 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+    dt { font-weight: 600; }
+    dd { margin: 0; color: var(--secondary); }
+    @media (max-width: 46rem) {
+      header { padding: 2rem 0 0; }
+      .hardware { position: static; display: block; width: 100%; height: auto; max-height: 16rem;
+        margin-top: 1rem; object-fit: contain; mask-image: none; }
+      .timeline { grid-template-columns: 1fr 1fr; row-gap: 1.8rem; }
+      .gallery { grid-template-columns: 1fr; gap: 1.6rem; }
+      dl div { grid-template-columns: 1fr; gap: .2rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span>Preserving</span> <span>Microcomputer</span> OSes</h1>
+      <p>A small tribute to Microsoft, Digital Research, IBM, and companies that helped shape the early microcomputer era.</p>
+      <p>Microsoft opened the source to early PC/MS-DOS and GW-BASIC, and CP/M sources are available too. The fun is keeping these systems true to their roots while making them easier to build, change, and run in the 2020s, with Y2K fixes and support for newer hardware and emulators.</p>
+      <img class="hardware" src="images/cpm86-kernel-v20mbc.png" alt="V20 MBC single-board computer from the CP/M-86 project">
+    </header>
+    <nav aria-labelledby="pointers">
+      <h2 id="pointers">Quick Pointers</h2>
+      <h3>Boot an OS in the PCE emulator</h3>
+      <div class="pointers">
+        <a href="https://github.com/tsupplis/cpm86-kernel#playing-with-cpm-86">CP/M-86 1.1</a>
+        <a href="https://github.com/tsupplis/ccpm86-kernel#build-and-checks">Concurrent CP/M-86 3.1</a>
+        <a href="https://github.com/tsupplis/cdos41-kernel#distributions">Concurrent DOS 4.1</a>
+        <a href="https://github.com/tsupplis/msdos40-kernel">MS-DOS 4.01N</a>
+      </div>
+      <h3>Write software</h3>
+      <div class="pointers">
+        <a href="https://github.com/tsupplis/cpm86-crossdev#using-the-tools">Cross software development</a>
+        <a href="https://github.com/tsupplis/cpm86-msbasic">BASIC for CP/M-86 and DOS</a>
+      </div>
+    </nav>
+    <section>
+      <h2>Timeline of OSes</h2>
+      <ul class="timeline">
+        <li><strong>1970s</strong> CP/M gives 8080 programs a common way to work with files and disks.</li>
+        <li><strong>Early 1980s</strong> CP/M-86 and PC DOS bring two different command prompts to the IBM PC.</li>
+        <li><strong>Mid-1980s</strong> Concurrent CP/M and Concurrent DOS let one PC run several programs at once.</li>
+        <li><strong>1988</strong> MS-DOS 4.0 brings a menu-driven DOS Shell to the command-line world.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>OS screenshots</h2>
+      <div class="gallery">
+        <figure>
+          <a href="images/ccpm86-kernel-windows.png" aria-label="View full-size Console windows screenshot"><img loading="lazy" src="images/ccpm86-kernel-windows.png" alt="Overlapping virtual consoles"></a>
+          <figcaption>Console windows <span>· Concurrent CP/M-86 3.1</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/msdos40-boot-menu.png" aria-label="View full-size Startup banner and boot menu screenshot"><img loading="lazy" src="images/msdos40-boot-menu.png" alt="Version banner above three boot configurations"></a>
+          <figcaption>Startup banner and boot menu <span>· MS-DOS 4.01N</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/msdos40-mem.png" aria-label="View full-size MEM report"><img loading="lazy" src="images/msdos40-mem.png" alt="MEM reports 615K of conventional memory and 4,096K of extended memory free"></a>
+          <figcaption>MEM memory report <span>· MS-DOS 4.01N</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/pcdos11-turbo.png" aria-label="View full-size Turbo Pascal startup screen"><img loading="lazy" src="images/pcdos11-turbo.png" alt="Borland Turbo Pascal asks whether to include error messages"></a>
+          <figcaption>Turbo Pascal 1.00A <span>· PC DOS 1.1</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cdos41-rose.png" aria-label="View full-size Rose graphics demo screenshot"><img loading="lazy" src="images/cdos41-rose.png" alt="Rose pattern drawn by the Concurrent DOS graphics demo"></a>
+          <figcaption>Rose graphics demo <span>· Concurrent DOS 4.1</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cdos41-hdmaint.png" aria-label="View full-size HDMAINT screenshot"><img loading="lazy" src="images/cdos41-hdmaint.png" alt="Hard disk maintenance menu with partition and bootstrap options"></a>
+          <figcaption>HDMAINT <span>· Concurrent DOS 4.1</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cdos41-kernel-fm.png" aria-label="View full-size File Manager screenshot"><img loading="lazy" src="images/cdos41-kernel-fm.png" alt="File Manager running on Concurrent DOS 4.1"></a>
+          <figcaption>File Manager <span>· Concurrent DOS 4.1</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/ccpm86-kernel-basic.png" aria-label="View full-size Microsoft BASIC 5.50 screenshot"><img loading="lazy" src="images/ccpm86-kernel-basic.png" alt="Microsoft BASIC 5.50 running on Concurrent CP/M-86"></a>
+          <figcaption>Microsoft BASIC 5.50 <span>· Concurrent CP/M-86</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cpm86-rogue.png" aria-label="View full-size Rogue screenshot"><img loading="lazy" src="images/cpm86-rogue.png" alt="Rogue running on CP/M-86"></a>
+          <figcaption>Rogue <span>· CP/M-86</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cpm86-kernel-menu.png" aria-label="View full-size Menu screenshot"><img loading="lazy" src="images/cpm86-kernel-menu.png" alt="Menu running on CP/M-86 1.1"></a>
+          <figcaption>Menu <span>· CP/M-86 1.1</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="emulators">
+      <h2>Emulators</h2>
+      <dl>
+        <div>
+          <dt><a href="https://github.com/johnsonjh/emu2-cpm86">emu2-cpm86</a></dt>
+          <dd>Jeffrey H. Johnson’s fork of Daniel Serpell’s emu2 runs CP/M-86 and DOS programs in a Unix terminal.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/dmsc/emu2">emu2</a></dt>
+          <dd>Daniel Serpell’s emulator runs DOS command-line programs in a Linux terminal.</dd>
+        </div>
+        <div>
+          <dt><a href="http://www.hampa.ch/pce/pce-ibmpc.html">PCE/ibmpc</a></dt>
+          <dd>Hampa Hug’s IBM PC emulator boots CP/M-86 and DOS disk images.</dd>
+        </div>
+        <div>
+          <dt><a href="https://gitlab.com/gbrein/tnylpo">tnylpo</a></dt>
+          <dd>Georg Brein’s emulator runs CP/M-80 programs under Unix and Linux.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/zxcc">ZXCC</a></dt>
+          <dd>This fork of John Elliott’s ZXCC runs CP/M build tools on a modern host. Use it with HI-TECH C to compile programs for Z80 CP/M.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/pce-286">PCE-286</a></dt>
+          <dd>This fork of Hampa Hug’s PCE adds IBM PC/AT and 80286 emulation.</dd>
+        </div>
+      </dl>
+    </section>
+    <section>
+      <h2>Project repositories</h2>
+      <h3>Operating systems</h3>
+      <dl>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-kernel">cpm86-kernel</a></dt>
+          <dd>This rebuild of CP/M-86 1.1 brings Y2K fixes to the IBM PC and XT. On a V20 or V30, the CP/M-816 variant also runs 8-bit CP/M programs.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/ccpm86-kernel">ccpm86-kernel</a></dt>
+          <dd>Digital Research’s Concurrent CP/M-86 3.1 brought multitasking to the PC. Boot the rebuilt system, switch between consoles, or use PC-MODE to run supported DOS programs alongside native CP/M commands.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cdos41-kernel">cdos41-kernel</a></dt>
+          <dd>This project reconstructs Concurrent DOS from the 4.1 OEM sources and incorporates fixes from the European 4.11 release. Its disk images let you explore a multitasking system that reads both CP/M and DOS floppies.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/pcdos11-hacking">pcdos11-hacking</a></dt>
+          <dd>Boot a rebuilt copy of IBM PC DOS 1.1 or Microsoft DOS 1.25 and explore the source behind the command prompt. A separate Turbo Pascal disk lets you try Borland’s early compiler.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/msdos40-kernel">msdos40-kernel</a></dt>
+          <dd>MS-DOS 4.01N rebuilds MS-DOS 4.01 on Unix with the original tools. Boot it on a PC or in an emulator and use <code>MEM</code> to see how much conventional memory is free for programs.</dd>
+        </div>
+      </dl>
+      <h3>Development tools</h3>
+      <dl>
+        <div>
+          <dt><a href="https://github.com/tsupplis/zxcc-htc">zxcc-htc</a></dt>
+          <dd>Use HI-TECH Software’s C 3.09 compiler with ZXCC to build C programs for Z80 CP/M on a Unix host. The project patches the compiler driver and extends the runtime and math libraries.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/xlt88">xlt88</a></dt>
+          <dd>Translate 8080 assembly source into 8086 or 8088 assembly for CP/M-86 1.1 or PC DOS 1.0. The output is source you can read, edit, and assemble.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-crossdev">cpm86-crossdev</a></dt>
+          <dd>Run period compilers and assemblers on a Unix host to build software for CP/M-86 and DOS. The collection includes Aztec C, Pascal MT+, and Digital Research Fortran-77.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-hacking">cpm86-hacking</a></dt>
+          <dd>Explore CP/M-86 through small utilities and graphics demos, from a paged file viewer to a bouncing ball. Helpers also let the guest read the clock or mount a disk in PCE.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-cmdtools">cpm86-cmdtools</a></dt>
+          <dd>Inspect a CP/M-86 <code>.CMD</code> executable, extract its code and data, or turn assembler output into a runnable command. These tools let you see exactly what the loader receives.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-make">cpm86-make</a></dt>
+          <dd>Run incremental builds on CP/M-86 1.1, Concurrent CP/M-86, and Concurrent DOS 4.1. It queues commands through SUBMIT on CP/M-86 1.1 and launches them directly on the concurrent systems.</dd>
+        </div>
+      </dl>
+      <h3>Applications and examples</h3>
+      <dl>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-speedstart">cpm86-speedstart</a></dt>
+          <dd>SpeedStart let a floppy boot straight into an application. This reconstruction recovers the boot code from a 1983 Digital Research Logo demo and uses it to start Microsoft BASIC on an IBM PC or XT.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a></dt>
+          <dd>This collection brings classic games, interpreters, and utilities to CP/M-86 with source you can rebuild. Explore a dungeon in Rogue, push crates in Sokoban, or try Lisp at the XLISP prompt.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-vi">cpm86-vi</a></dt>
+          <dd>Tim Thompson’s STevie brings full-screen vi editing to CP/M-86 and PC DOS 1.1. On an IBM-compatible PC, the port can drive the display directly through the BIOS.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-msbasic">cpm86-msbasic</a></dt>
+          <dd>MBASIC 5.50B recreates text-mode Microsoft BASIC-86 from the published 1983 GW-BASIC sources. The same source builds interpreters for CP/M-86 and early DOS so you can run the included games or type in your own programs.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-menu">cpm86-menu</a></dt>
+          <dd>Launch programs and SUBMIT scripts from a keyboard menu on CP/M-86. On Concurrent CP/M-86 the menu stays resident and returns to your selection when the program exits.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</body>
 </html>
