@@ -68,6 +68,12 @@
       padding: .8rem 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
     dt { font-weight: 600; }
     dd { margin: 0; color: var(--secondary); }
+    .machines { max-width: 52rem; margin-top: 1.5rem; }
+    .machines figcaption span { display: block; margin-top: .3rem; font-size: .875rem; line-height: 1.5; }
+    .machines figcaption a { display: inline; }
+    .turbo-example { max-width: 40rem; margin: 1.5rem auto; text-align: center; }
+    .turbo-example img { display: block; width: 100%; height: auto; margin-bottom: .75rem; }
+    .history p { max-width: 75ch; line-height: 1.55; }
     @media (max-width: 55rem) {
       header { display: block; padding: 2rem 0; }
       .boot-prompt { margin-top: 1.5rem; }
@@ -104,6 +110,7 @@
         <a href="https://github.com/tsupplis/cpm86-hacking">Examples and libraries for CP/M-86</a>
         <a href="https://github.com/tsupplis/cpm86-msbasic">BASIC for CP/M-86 and DOS</a>
       </div>
+      <p class="pointers"><a href="#cpm-816">CP/M-816 history and compatibility</a></p>
     </nav>
     <section>
       <h2>Timeline of OSes</h2>
@@ -280,6 +287,57 @@
           <dd>Boot PC XT straight into Microsoft BASIC 5 from ROM with PCE (as IBM implemented with its own IBM PC Basic ROM). Type in a program and save it to the supplied 320 KiB floppy image with a simplified floppy layout</dd>
         </div>
       </dl>
+    </section>
+    <section class="history">
+      <h2 id="cpm-816">CP/M-816</h2>
+      <p>CompuPro sold systems that ran existing CP/M-80 applications alongside native 16-bit software. The closest historical counterpart to our CCP/M-816 is its Concurrent CP/M 8-16.</p>
+      <div class="gallery machines">
+        <figure>
+          <img src="images/compupro-816.jpg" width="300" alt="Front view of the CompuPro System 8/16 chassis">
+          <figcaption>CompuPro System 8/16<span><a href="https://www.si.edu/object/compupro-system-816-microcomputer:nmah_1325595">National Museum of American History, Smithsonian Institution</a></span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/DEC_Rainbow_100.jpg/500px-DEC_Rainbow_100.jpg" width="300" alt="DEC Rainbow 100 at Citilab">
+          <figcaption>DEC Rainbow 100<span><a href="https://commons.wikimedia.org/wiki/File:DEC_Rainbow_100.jpg">David Alcubierre, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span></figcaption>
+        </figure>
+      </div>
+      <h3>Historical systems</h3>
+      <dl>
+        <div>
+          <dt>CompuPro System 816/A</dt>
+          <dd>Single-user CP/M 8-16 on an Intel 8085 and 8088. The 816/B and 816/C also included multiuser MP/M 8-16. <a href="https://bitsavers.trailing-edge.com/pdf/compupro/compupro_816/920-C429-0816_CompuPro_816_198402.pdf#page=5">System configurations</a> · <a href="https://www.si.edu/object/compupro-system-816-microcomputer%3Anmah_1325595">Smithsonian photograph</a></dd>
+        </div>
+        <div>
+          <dt>CompuPro 10 Plus</dt>
+          <dd>Concurrent CP/M-816 supported four users. Each had a physical Z80 and shared an 8088 for 16-bit work. <a href="https://vintageapple.org/pcworld/pdf/PC_World_8502_February_1985.pdf#page=51">1985 product listing</a> · <a href="https://archive.decromancer.ca/bitsavers.org/magazines/Microsystems_Journal/v01n04.pdf#page=50">Hands-on review</a></dd>
+        </div>
+        <div>
+          <dt>DEC Rainbow 100</dt>
+          <dd>DEC called its system CP/M-86/80. It automatically selected the Z80A or the 8088 for the application. <a href="https://bitsavers.org/pdf/dec/rainbow/Rainbow_Handbook_1984.pdf#page=191">Rainbow Handbook</a></dd>
+        </div>
+      </dl>
+      <p>CompuPro’s Concurrent DOS 8-16 guide describes how its shell invoked SWITCH for an 8-bit program. SWITCH allocated a 64 KiB segment and translated CP/M 2.2 calls into host calls. In the PC shell, users prefixed an 8-bit filename with <code>8</code> so it could be distinguished from a DOS program. CompuPro advertised a 62K application area for its earlier MP/M 8-16. <a href="https://www.hartetechnologies.com/manuals/CompuPro/CDOS_Installation_guide.pdf#page=37">SWITCH and shell conventions</a> · <a href="https://www.worldradiohistory.com/Archive-Byte/80s/Byte-1982-05.pdf#page=135">CompuPro advertisement</a></p>
+      <h3 id="on-the-ibm-pc-and-xt-today">On the IBM PC and XT today</h3>
+      <p>All three projects provide a 62 KiB transient program area for CP/M 2.2 applications. A NEC V20/V30 can execute 8080 instructions in hardware. On an 8086/8088 or a V20/V30, <code>RUNZ80</code> executes Z80 instructions in software. Both paths use the host’s file and console services.</p>
+      <figure class="turbo-example">
+        <a href="images/turbo-80.png"><img src="images/turbo-80.png" width="1704" height="1128" loading="lazy" alt="View full-size screenshot of CP/M-80 Turbo Pascal on Concurrent DOS 4.1"></a>
+        <figcaption>Turbo Pascal for CP/M-80 <span>running on Concurrent DOS 4.1</span></figcaption>
+      </figure>
+      <dl>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-kernel">CP/M-86</a></dt>
+          <dd>The experimental CP/M-816 kernel accepts an 8080 <code>.COM</code> directly on a V20/V30. Both maintained PC kernels can use <code>RUNZ80</code>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/ccpm86-kernel">Concurrent CP/M-86</a></dt>
+          <dd>Native TMP can launch an 8080 <code>.COM</code> directly on a V20/V30. In PC-MODE, use <code>RUN80</code> for 8080 or <code>RUNZ80</code> for Z80.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cdos41-kernel">Concurrent DOS 4.1</a></dt>
+          <dd>A bare <code>.COM</code> selects DOS. Use <code>RUN80</code> for 8080 on a V20/V30 or <code>RUNZ80</code> for Z80.</dd>
+        </div>
+      </dl>
+      <p>The concurrent kernels can schedule CP/M-80 applications on separate consoles alongside native 16-bit programs. The number of interactive sessions depends on available consoles and memory. Each session has its own 64 KiB guest address space plus host overhead. A single PC processor shares its time between them. The compatibility target is CP/M 2.2 application software; CP/M 3-specific services and machine-specific hardware access are outside its scope.</p>
     </section>
   </main>
 </body>
