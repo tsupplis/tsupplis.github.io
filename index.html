@@ -71,7 +71,8 @@
     .machines { margin-top: 1.5rem; }
     .machines figcaption span { display: block; margin-top: .3rem; font-size: .875rem; line-height: 1.5; }
     .machines figcaption a { display: inline; }
-    .turbo-example { width: calc((100% - 1rem) / 2); margin: 1.5rem auto 0; }
+    .runtime-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .runtime-examples figure { margin: 0; }
     /* Frame the opaque 1480 × 904 window inside the 1704 × 1128 capture. */
     .turbo-example > a { display: block; aspect-ratio: 1480 / 904; overflow: hidden;
       border: 1px solid var(--line); background: #101010; margin-bottom: .75rem; }
@@ -84,7 +85,7 @@
       .boot-prompt { margin-top: 1.5rem; }
     }
     @media (max-width: 46rem) {
-      .turbo-example { width: 100%; }
+      .runtime-examples { grid-template-columns: 1fr; }
       .timeline { grid-template-columns: 1fr 1fr; row-gap: 1.8rem; }
       .gallery { grid-template-columns: 1fr; gap: 1.6rem; }
       dl div { grid-template-columns: 1fr; gap: .2rem; }
@@ -324,10 +325,16 @@
       </dl>
       <p>CompuPro’s Concurrent DOS 8-16 guide describes how its shell invoked SWITCH for an 8-bit program. SWITCH allocated a 64 KiB segment and translated CP/M 2.2 calls into host calls. In the PC shell, users prefixed an 8-bit filename with <code>8</code> so it could be distinguished from a DOS program. CompuPro advertised a 62K application area for its earlier MP/M 8-16. <a href="https://www.hartetechnologies.com/manuals/CompuPro/CDOS_Installation_guide.pdf#page=37">SWITCH and shell conventions</a> · <a href="https://www.worldradiohistory.com/Archive-Byte/80s/Byte-1982-05.pdf#page=135">CompuPro advertisement</a></p>
       <p>All three projects provide a 62 KiB transient program area for CP/M 2.2 applications. A NEC V20/V30 can execute 8080 instructions in hardware. On an 8086/8088 or a V20/V30, <code>RUNZ80</code> executes Z80 instructions in software. Both paths use the host’s file and console services.</p>
+      <div class="runtime-examples">
       <figure class="turbo-example">
-        <a href="images/turbo-80.png"><img src="images/turbo-80.png" width="1704" height="1128" loading="lazy" alt="View full-size screenshot of CP/M-80 Turbo Pascal on Concurrent DOS 4.1"></a>
-        <figcaption>Turbo Pascal for CP/M-80 <span>running on Concurrent DOS 4.1</span></figcaption>
+        <a href="images/mbasic-80.png"><img src="images/mbasic-80.png" loading="lazy" alt="View full-size screenshot of Microsoft BASIC-80 running natively on Concurrent CP/M-816"></a>
+        <figcaption>Microsoft BASIC-80 <span>running natively on Concurrent CP/M-816</span></figcaption>
       </figure>
+      <figure class="turbo-example">
+        <a href="images/turbo-80.png"><img src="images/turbo-80.png" width="1704" height="1128" loading="lazy" alt="View full-size screenshot of Turbo Pascal for CP/M-80 running emulated on Concurrent CP/M-816"></a>
+        <figcaption>CP/M-80 Turbo Pascal <span> emulated on Concurrent CP/M-816</span></figcaption>
+      </figure>
+      </div>
       <h3 id="on-the-ibm-pc-and-xt-today">On the IBM PC and XT today</h3>
       <dl>
         <div>
