@@ -427,15 +427,15 @@
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-kernel">CP/M-816</a></dt>
-          <dd>The experimental CP/M-816 kernel accepts an 8080 <code>.COM</code> directly on a V20/V30. Both maintained PC kernels can use <code>RUNZ80</code>. <a href="https://www.ceibo.com/eng/datasheets/NEC-V20-V30-Users-Manual.pdf#page=33">NEC V20/V30 mode switching</a></dd>
+          <dd>The experimental CP/M-816 kernel accepts an 8080 <code>.COM</code> directly on a V20/V30. Both maintained PC kernels can use <code>RUNZ80</code> for Z80 emulation. <a href="https://www.ceibo.com/eng/datasheets/NEC-V20-V30-Users-Manual.pdf#page=33">NEC V20/V30 mode switching</a></dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/ccpm86-kernel">Concurrent CP/M-816</a></dt>
-          <dd>Native TMP can launch an 8080 <code>.COM</code> directly on a V20/V30. In PC-MODE, use <code>RUN80</code> for 8080 or <code>RUNZ80</code> for Z80.</dd>
+          <dd>Native TMP can launch an 8080 <code>.COM</code> directly on a V20/V30. In PC-MODE, use <code>RUN80</code> for 8080. Both also support <code>RUNZ80</code> for Z80 emulation.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cdos41-kernel">Concurrent DOS 4.1</a></dt>
-          <dd>A bare <code>.COM</code> selects DOS. Use <code>RUN80</code> for 8080 on a V20/V30 or <code>RUNZ80</code> for Z80.</dd>
+          <dd>A bare <code>.COM</code> selects DOS. Use <code>RUN80</code> for 8080 on a V20/V30 or <code>RUNZ80</code> for Z80 emulation.</dd>
         </div>
       </dl>
       <p>The concurrent kernels can schedule CP/M-80 applications on separate consoles alongside native 16-bit programs. The number of interactive sessions depends on available consoles and memory. Each session has its own 64 KiB guest address space plus host overhead. A single PC processor shares its time between them. The compatibility target is CP/M 2.2 application software; CP/M 3-specific services and machine-specific hardware access are outside its scope.</p>
