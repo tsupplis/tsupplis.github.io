@@ -128,6 +128,8 @@
       <div class="pointers">
         <a href="#hacks-and-patches">Hacks and Patches and Fun</a>
         <a href="#cpm-816">CP/M-816</a>
+        <a href="#references">References</a>
+        <a href="#future-ideas">Future ideas</a>
       </div>
     </nav>
     <section>
@@ -354,7 +356,7 @@
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/asm/asm-tutorial.md">How to assemble a CP/M-86 program</a></dt>
-          <dd>How do you turn an <code>.A86</code> source file into a runnable <code>.CMD</code>? Build working examples with ASM86 and GENCMD, or assemble separate modules with RASM-86 and link them with LINK-86. The guide shows what the loader puts in each segment register, how much stack you get, and why a buffer at the end of a segment may need a minimum allocation in the CMD header. <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/asm/asm-ref.md">Tool reference</a> · <a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/docs/asm">Buildable examples</a>.</dd>
+          <dd>How do you turn assembly source into a runnable CP/M-86 <code>.CMD</code>? The guide walks through ASM86 with GENCMD and RASM-86 with LINK-86, including segment registers, stack setup, and minimum memory allocations. The project README also shows how to build a flat binary with NASM or with MASM, LINK, and EXE2BIN, then wrap it with <code>bin2cmd</code>. <a href="https://github.com/tsupplis/cpm86-crossdev#assembler-programs">MASM and NASM recipes</a> · <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/asm/asm-ref.md">Tool reference</a> · <a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/docs/asm">Buildable examples</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/debug/debug-ref.md#6-worked-example">From a hex address to a label in SID-86</a></dt>
@@ -570,6 +572,146 @@
         </div>
       </dl>
       <p>The concurrent kernels can schedule CP/M-80 applications on separate consoles alongside native 16-bit programs. The number of interactive sessions depends on available consoles and memory. Each session has its own 64 KiB guest address space plus host overhead. A single PC processor shares its time between them. The compatibility target is CP/M 2.2 application software; CP/M 3-specific services and machine-specific hardware access are outside its scope.</p>
+    </section>
+    <section>
+      <h2 id="references">References</h2>
+      <dl>
+        <div>
+          <dt><a class="project-website" href="https://www.pcjs.org/documents/">PCjs</a></dt>
+          <dd>Read Microsoft’s MS-DOS 4.0 manual for system calls, device drivers, memory, and disk structures. The PC DOS 1.10 collection has IBM’s manual and an original disk you can boot in the browser. The CP/M-86 pages include system disks and directory listings for the IBM PC and Eagle Computer releases. <a class="project-website" href="https://www.pcjs.org/documents/books/mspl13/msdos/dosref40/">MS-DOS 4.0 Programmer’s Reference</a> · <a class="project-website" href="https://www.pcjs.org/software/pcx86/sys/dos/ibm/1.10/#documents">IBM PC DOS 1.10 manual and disk</a> · <a class="project-website" href="https://www.pcjs.org/software/pcx86/sys/cpm/1.00/">IBM PC CP/M-86 1.0</a> · <a class="project-website" href="https://www.pcjs.org/software/pcx86/sys/cpm/1.1b/">Eagle CP/M-86 1.1B</a></dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://www.bitsavers.org/">Bitsavers</a></dt>
+          <dd>Scans of original manuals cover the 1988 IBM DOS 4.0 release, Concurrent CP/M 3.1 commands and system calls, and Microsoft’s GW-BASIC language reference.
+            <a class="project-website" href="https://bitsavers.org/pdf/ibm/pc/dos/84X1712_DOS_4.0_Reference_Jul88.pdf">IBM DOS 4.0 Reference</a> ·
+            <a class="project-website" href="https://bitsavers.computerhistory.org/pdf/digitalResearch/concurrent_cpm/1034-2003_Concurrent_CPM_3.1_Users_Guide_Jan84.pdf">Concurrent CP/M 3.1 User’s Guide</a> ·
+            <a class="project-website" href="https://bitsavers.org/pdf/digitalResearch/concurrent_cpm/1034-2023_Concurrent_CPM_Programmers_Reference_Guide_Jan84.pdf">Concurrent CP/M Programmer’s Reference Guide</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/microsoft/gw-basic/Microsoft_GW-BASIC_Users_Guide_and_Reference_1989.pdf">GW-BASIC User’s Guide and Reference (1989)</a> ·
+            <a class="project-website" href="https://bitsavers.org/pdf/digitalResearch/cpm-86/CPM-86_Users_Guide_Jul82.pdf">CP/M-86 User’s Guide</a> ·
+            <a class="project-website" href="https://www.bitsavers.org/pdf/digitalResearch/cpm-86/CPM-86_System_Guide_Jun81.pdf">CP/M-86 System Guide</a> ·
+            <a class="project-website" href="https://www.bitsavers.org/pdf/digitalResearch/cpm-86/CPM-86_Programmers_Guide_Jun81.pdf">CP/M-86 Programmer’s Guide</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/compupro/CPM_MPM/CPM_86_Technical_Manual_and_Installation_Mar84.pdf">CompuPro CP/M-86 Technical and Installation Manual</a> ·
+            <a class="project-website" href="https://bitsavers.org/pdf/digitalResearch/gsx/GSX_Handbook_1984.pdf">GSX handbook</a>.
+            The development manuals cover relocatable assembly, linking, Turbo Pascal, and PL/M-86.
+            <a class="project-website" href="https://bitsavers.org/pdf/digitalResearch/concurrent/1065-2043-001_Programmers_Utilities_Guide_For_Concurrent_DOS_86_Expanded_Memory_XM_Nov1986.pdf">RASM-86 and LINK-86 Programmer’s Utilities Guide</a> ·
+            <a class="project-website" href="https://bitsavers.org/pdf/borland/turbo_pascal/Turbo_Pascal_Version_2.0_Reference_1984.pdf">Turbo Pascal 2.0 Reference Manual</a> ·
+            <a class="project-website" href="https://bitsavers.org/pdf/borland/turbo_pascal/Turbo_Pascal_Version_3.0_Reference_Manual_1985.pdf">Turbo Pascal 3.0 Reference Manual</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/intel/ISIS_II/121636-002_PLM86_Users_Guide_Nov81.pdf">Intel PL/M-86 User’s Guide</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/digitalResearch/gsx/GSX_Handbook_1984.pdf#page=186">DR FORTRAN-77 graphics example</a>
+          </dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://ftpmirror2.infania.net/sites/www.cpm.z80.de/source.html">Digital Research source archive</a></dt>
+          <dd>The Unofficial CP/M Web Site preserves Digital Research source code, disk images, utilities, and manuals. Its CP/M-86 catalog includes the DR C and FORTRAN-77 compilers and the Access Manager, Display Manager, and GSX-86 toolkits.
+            <a class="project-website" href="https://ftpmirror2.infania.net/sites/www.cpm.z80.de/binary.html">Binary and toolkit catalog</a> ·
+            <a class="project-website" href="https://ftpmirror2.infania.net/sites/www.cpm.z80.de/drilib.html">Tim Olmstead Memorial Library</a> ·
+            <a class="project-website" href="http://www.cpm.z80.de/randyfiles/DRI/CPM-86_Users_Guide.pdf">CP/M-86 User’s Guide</a> ·
+            <a class="project-website" href="http://cpm.z80.de/randyfiles/DRI/CPM-86_System_Guide.pdf">CP/M-86 System Guide</a> ·
+            <a class="project-website" href="https://www.cpm.z80.de/manuals/DRI_C_Programming_86.pdf">DR C Programmer’s Guide</a>
+          </dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://www.seasip.info/Cpm/index.html">John Elliott’s CP/M Information Archive</a></dt>
+          <dd>Look up BIOS entry points, BDOS calling conventions, kernel data structures, and the CMD executable format. The software collection includes DISKSTAT, a PSF font loader, and VGA adaptations of DR Logo. <a class="project-website" href="https://www.seasip.info/Cpm/cpm86.html">CP/M-86 1.1 BIOS and disk interfaces</a> · <a class="project-website" href="https://seasip.info/Cpm/bdos.html">BDOS system calls</a> · <a class="project-website" href="https://www.seasip.info/Cpm/scb86.html">CP/M-86 1.1 system variables</a> · <a class="project-website" href="https://www.seasip.info/Cpm/cpmdatam31.html">Concurrent CP/M-86 3.x system data</a> · <a class="project-website" href="https://seasip.info/Cpm/cpmdata41.html">CP/M-86 3.x/4.x system data</a> · <a class="project-website" href="https://www.seasip.info/Cpm/proctable41.html">4.x process table</a> · <a class="project-website" href="https://seasip.info/Cpm/cmdfile.html">CMD file format</a> · <a class="project-website" href="https://www.seasip.info/Cpm/gsx.html">GSX programming interface</a> · <a class="project-website" href="https://www.seasip.info/Cpm/software/cpm86.html">CP/M-86 software for the IBM PC</a></dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="http://cpmarchives.classiccmp.org/cpm/mirrors/www.seanet.com/~klaw/files.htm">CP/M-86 Software Repository</a></dt>
+          <dd>A collection of downloads for the IBM PC version of CP/M-86, preserved by the ClassicCmp CP/M Software Archives. <a class="project-website" href="https://www.eolith.co.uk/">Eolith mirror</a></dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://schorn.ch/altair_5.php">Peter Schorn’s Altair simulator packages</a></dt>
+          <dd>Simulator packages for CompuPro CP/M-86, Concurrent CP/M-86 3.1, and MP/M-86 2.1. The CP/M-86 package also includes CompuPro technical manuals and sample software such as Digital Research C and Pascal/MT+.</dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="http://www.gaby.de/edownl.htm">Gaby Chaudry’s CP/M downloads</a></dt>
+          <dd>CP/M software and DOS-hosted tools, including disk format definitions, CP/M emulators, and application patches for the year 2000. <a class="project-website" href="https://ftpmirror.infania.net/sites/www.gaby.de/edownl.htm">Download page mirror</a></dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="http://www.retroarchive.org/cpm/">RetroArchive’s Commercial CP/M Software Archive</a></dt>
+          <dd>Gene Buckle’s collection preserves commercial CP/M software, with separate catalogs for system disks and programming tools. <a class="project-website" href="http://www.retroarchive.org/cpm/os/os.htm">Operating systems</a> · <a class="project-website" href="http://www.retroarchive.org/cpm/lang/lang.htm">Programming languages</a></dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://www.aztecmuseum.ca/">Aztec C Museum</a></dt>
+          <dd>Bill Buckels’s archive collects Manx compilers, manuals, and examples. The C86 4.10C manual documents the DOS toolchain, and the C86 3.2d manual covers CP/M-86. <a class="project-website" href="https://www.aztecmuseum.ca/compilers.htm">Compiler downloads</a> · <a class="project-website" href="https://www.aztecmuseum.ca/docs/Aztec_C_MSDOS_4.10C_Commercial_Apr88.pdf">Aztec C86 4.10C manual</a> · <a class="project-website" href="https://www.aztecmuseum.ca/docs/index.htm">Manuals and documentation</a></dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://gw-basic.com/Download.html">GW-BASIC 3.23</a></dt>
+          <dd>Find the 3.23 DOS interpreter and downloadable editions of Microsoft’s <cite>GW-BASIC User’s Guide and User’s Reference</cite> covering commands, statements, and functions.</dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://deramp.com/downloads/mfe_archive/010-S100%20Computers%20and%20Boards/00-CompuPro-Godbout-Viasyn/40-CompuPro%20Software/">DeRamp’s CompuPro software archive</a></dt>
+          <dd>CompuPro system disks, boot loaders, CBIOS sources, and installation manuals for CP/M and MP/M. <a class="project-website" href="https://deramp.com/downloads/mfe_archive/010-S100%20Computers%20and%20Boards/00-CompuPro-Godbout-Viasyn/40-CompuPro%20Software/CPM_86_Technical_Manual_and_Installation_Mar84.pdf">CompuPro CP/M-86 manual mirror</a></dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://www.moria.de/~michael/cpmtools/">cpmtools</a></dt>
+          <dd>Read the CP/M filesystem manual alongside the utilities that inspect and copy files.</dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://hackaday.io/project/170924-v20-mbc-a-v20-8088-8080-cpu-homebrew-computer">V20-MBC hardware and software</a></dt>
+          <dd>Just4Fun’s single-board computer project documents the NEC V20’s use with CP/M-80 and CP/M-86 and provides hardware files and software downloads. The CP/M-86 kernel README cites it for the MBC builds.</dd>
+        </div>
+      </dl>
+    </section>
+    <section>
+      <h2 id="future-ideas">Future ideas</h2>
+      <dl>
+        <div>
+          <dt>Multiple partitions for the CP/M-86 family</dt>
+          <dd>Mount more than one native CP/M volume from a single hard disk. Give each partition its own drive letter so system files and working data can live on separate volumes.</dd>
+        </div>
+        <div>
+          <dt>FAT12 in Concurrent CP/M-86 PC-MODE</dt>
+          <dd>Read and write DOS-formatted FAT12 floppies from Concurrent CP/M-86. Use the same disk to exchange files with DOS programs running in PC-MODE.</dd>
+        </div>
+        <div>
+          <dt>MP/M-86, DOS Plus, and CP/M-86 Plus on the IBM PC</dt>
+          <dd>Rebuild each system for the IBM PC and produce bootable images. That would make it easier to try their different approaches to disk access, the command prompt, and program execution on the same hardware.</dd>
+        </div>
+        <div>
+          <dt>GW-BASIC for CP/M-86</dt>
+          <dd>Port GW-BASIC’s console and file I/O to CP/M-86 so BASIC programs can run directly from its command prompt. Use existing programs to check which language and file operations carry over.</dd>
+        </div>
+        <div>
+          <dt>8087 support for GW-BASIC and MBASIC</dt>
+          <dd>Let both interpreters use an Intel 8087 for suitable floating-point operations. Compare the results with the software math routines to check compatibility.</dd>
+        </div>
+        <div>
+          <dt>CP/M-80 on the NEC V20</dt>
+          <dd>Boot CP/M-80 on the V20 and give it access to floppy and hard-disk storage. The project would bring disk-backed CP/M-80 sessions to the same hardware used for the CP/M-816 experiments.</dd>
+        </div>
+        <div>
+          <dt>XMS, UMB, and EMS support for Concurrent DOS</dt>
+          <dd>Provide DOS applications with extended memory through XMS, upper memory blocks (UMBs), and expanded memory through EMS. Check allocation and cleanup across concurrent sessions.</dd>
+        </div>
+        <div>
+          <dt>Serial consoles for CCP/M and CDOS</dt>
+          <dd>Assign a serial terminal its own console in Concurrent CP/M-86 or Concurrent DOS. Run a separate session over a null-modem cable while another user works at the PC’s keyboard and screen.</dd>
+        </div>
+        <div>
+          <dt>Run ELKS binaries on DOS and Concurrent CP/M-86</dt>
+          <dd>Start with Dev86’s <code>doselks</code> loader and map ELKS <code>INT 80h</code> calls to host file and console services, then test the same unmodified file-copy utility on MS-DOS, Concurrent CP/M-86, and Concurrent DOS. Explore the reverse path by running a small DOS or CP/M-86 program on ELKS. <a class="project-website" href="https://codeberg.org/jbruchon/dev86/src/branch/master/doselks">doselks source</a></dd>
+        </div>
+        <div>
+          <dt>Digital Research toolkits for Aztec C</dt>
+          <dd>Make Access Manager, Display Manager, and GSX-86 callable from Aztec C. Build examples that exercise the file-management, screen, and graphics interfaces.</dd>
+        </div>
+        <div>
+          <dt>Port CP/M-86 programs and libraries to CP/M-386 and CP/M-68K</dt>
+          <dd>Start with portable C utilities and libraries, then adapt their BDOS calls and any assumptions about 8086 segments or integer sizes. Build and test the same tools under Jeffrey H. Johnson’s protected-mode CP/M-386 and Digital Research’s CP/M-68K. <a href="https://gitlab.com/johnsonjh/cpm386">CP/M-386 project</a> · <a class="project-website" href="https://ftpmirror2.infania.net/sites/www.cpm.z80.de/source.html">CP/M-68K source archive</a></dd>
+        </div>
+        <div>
+          <dt>A dBASE-style database</dt>
+          <dd>Build a desktop database for CP/M-86 with typed fields, indexed records, and an interactive query prompt. Start with a practical example such as a parts inventory that can generate a printable report.</dd>
+        </div>
+        <div>
+          <dt>A text-mode spreadsheet</dt>
+          <dd>Build a keyboard-driven spreadsheet for CP/M-86 with cell formulas, recalculation, and CSV import and export. Use a simple budget sheet to exercise formulas and verify that a saved worksheet reopens correctly.</dd>
+        </div>
+        <div>
+          <dt>A WordStar-style word processor</dt>
+          <dd>Build a full-screen word processor for CP/M-86 with keyboard commands for editing, paragraph reflow, and page layout. Add paginated output for printing letters and reports.</dd>
+        </div>
+      </dl>
     </section>
   </main>
 </body>
