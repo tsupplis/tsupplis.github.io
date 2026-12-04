@@ -68,6 +68,8 @@
       padding: .8rem 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
     dt { font-weight: 600; }
     dd { margin: 0; color: var(--secondary); }
+    .dos-layouts { margin: .6rem 0; border-collapse: collapse; font-size: .9rem; }
+    .dos-layouts th, .dos-layouts td { padding: .25rem .7rem .25rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     .machines { margin-top: 1.5rem; }
     @media (min-width: 46.001rem) {
       .machines > figure:last-child:nth-child(odd) {
@@ -291,6 +293,14 @@
       <h2 id="hacks-and-patches">Hacks and Patches and Fun</h2>
       <dl>
         <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/asm/asm-tutorial.md">How to assemble a CP/M-86 program</a></dt>
+          <dd>How do you turn an <code>.A86</code> source file into a runnable <code>.CMD</code>? Build working examples with ASM86 and GENCMD, or assemble separate modules with RASM-86 and link them with LINK-86. The guide shows what the loader puts in each segment register, how much stack you get, and why a buffer at the end of a segment may need a minimum allocation in the CMD header. <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/asm/asm-ref.md">Tool reference</a> · <a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/docs/asm">Buildable examples</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/aztec43/clib-ref.md#5-system-interface-aztec-extensions">More than 64 KiB of data in CP/M-86 C</a></dt>
+          <dd>Keep ordinary C variables in the default data segment and put big buffers in additional segments. For each buffer, keep its segment and address bytes by offset. Aztec C’s <code>&lt;x86.h&gt;</code> gives you <code>peekb</code> and <code>pokeb</code> for individual bytes and <code>movblock</code> to copy between segments. Each segment still has 16-bit offsets, but several buffers can hold more than 64 KiB in total. The Digital Research C example shows how to ask BDOS for a separate memory block. <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/src/drpackages/drc86cpm/alloc.h">BDOS allocation example</a> · <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/asm/ex3trip.a86">CMD extra-segment example</a>.</dd>
+        </div>
+        <div>
           <dt><a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/src/turbo/tpc">Turbo Pascal 3.0 as a CLI compiler</a></dt>
           <dd>Compile a Turbo Pascal 3.0 program from the CP/M-86 or DOS command line. The patched compiler exits when it finishes bypassing the IDE, so a build script can call it directly. In the same way, Turbo Pascal can be patched to be a super wordstar-like editor, allowing direct text manipulation without entering the full IDE.</dd>
         </div>
@@ -299,8 +309,8 @@
           <dd>This patch lets you load a program from the CP/M-86 prompt with <code>BASIC HELLO.BAS</code>. Add <code>[R]</code> to run it immediately and return to CP/M-86 on normal completion.</dd>
         </div>
         <div>
-          <dt><a href="https://github.com/tsupplis/cpm86-msbasic/tree/main/pce">ROM BASIC on the IBM XT</a></dt>
-          <dd>Boot PC XT straight into Microsoft BASIC 5 from ROM with PCE (as IBM implemented with its own IBM PC Basic ROM). Type in a program and save it to the supplied 320 KiB floppy image with a simplified floppy layout</dd>
+          <dt><a href="https://github.com/tsupplis/cpm86-msbasic#ibm-pc-standalone-rom">No IBM PC? Put Microsoft BASIC in ROM</a></dt>
+          <dd>Run <code>make rom</code> in <code>cpm86-msbasic</code> to turn the rebuilt Microsoft BASIC into <code>build/rom/mbasic.rom</code>. The packer gives each 8 KiB bank its own checksum so GLaBIOS recognizes all four in the XT’s 32 KiB Cassette BASIC window. Boot the supplied PCE setup and <code>INT 18h</code> takes you straight to BASIC’s <code>Ok</code> prompt. Type in a program and <code>SAVE "DEMO"</code> keeps it on the 320 KiB floppy image. <a href="https://github.com/tsupplis/cpm86-msbasic/blob/main/tools/mkrom.py">ROM packer</a> · <a href="https://github.com/tsupplis/cpm86-msbasic/tree/main/pce">Boot it in PCE</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-make">MAKE on CP/M-86</a></dt>
@@ -357,6 +367,55 @@
         <div>
           <dt><a href="https://github.com/tsupplis/pce-286/blob/main/doc/ibmxt-config.md#experimental-µpd9002-cpu">An IBM XT with a µPD9002</a></dt>
           <dd>NEC shipped this unusual CPU in the <a class="project-website" href="https://support.nec-lavie.jp/support/product/data/spec/cpu/b048-1.html">PC-88VA2</a>. It could execute both V30-compatible x86 code and Z80 instructions. Select <code>model = "upd9002"</code> in pce-286 and the emulated XT can run unmodified Z80 CP/M 2.2 <code>.COM</code> programs across all three systems. Launch them by name on CP/M-816 or Concurrent CP/M-816 in native mode. Use <code>RUN80 NAME.COM</code> in Concurrent CP/M-816 PC-MODE and Concurrent DOS 4.1, where a bare <code>.COM</code> selects DOS.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/pcdos11-hacking#masm-fix">Repairing MASM and LINK</a></dt>
+          <dd>Give MASM 1.10 enough free memory and it can hang at startup. Its stack setup treats the number of free paragraphs as signed. Changing <code>JLE</code> to <code>JBE</code> makes the comparison unsigned. LINK 3.65a and 5.10b fix a different startup failure. With <code>/EXEPACK</code> they embed David Fifield’s 283-byte unpacker, so a packed program can load low in memory without reporting a corrupt file. <a href="https://github.com/tsupplis/cpm86-crossdev#tool-notes">LINK patch notes</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/src/mstools">Two one-byte fixes for MBASIC’s USR</a></dt>
+          <dd>MBASIC uses <code>FFFFh</code> to mark an undefined machine-language routine. In version 5.28 for DOS, a stray <code>FFh</code> turns the conditional jump after the comparison into a <code>PUSH</code>. Changing <code>83h</code> to <code>81h</code> makes that byte part of the constant and restores the jump. Version 5.22 for CP/M-86 checks only the low byte, so even a valid address like <code>12FFh</code> looks undefined. Changing <code>80h</code> to <code>83h</code> makes it check all 16 bits.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/msdos40-kernel/blob/main/kernel/dos/msinit.asm#L608-L624">Before SETVER, DOS 4.0 could already say 3.40</a></dt>
+          <dd>At boot, MS-DOS 4.0 copies nine filenames and their version rules into resident memory. Run a program named <code>WIN200.BIN</code> and its first four version queries get 3.40. The fifth gets 4.00. While moving kernel code into high memory, we found that DOS had reserved 255 bytes for the one-byte query counter. <a href="https://github.com/tsupplis/msdos40-kernel/blob/main/kernel/SETVER.md">How DOS chooses the version</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/pcdos11-hacking#boot-time-monitor">Booting DOS from the SCP Monitor</a></dt>
+          <dd>The diagnostic floppy starts in Seattle Computer Products’ 8086 Monitor. Inspect memory, then type <code>B</code> to boot PC DOS 1.1 or MS-DOS 1.25 from the same disk. The last 512 bytes of <code>MONITOR.BIN</code> hold the original DOS boot sector. The monitor restores the interrupt vectors, copies that sector to <code>0000:7C00</code> and jumps there. <a href="https://github.com/tsupplis/pcdos11-hacking/blob/master/monitor.asm#L34-L60">Boot handoff source</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/pcdos11-hacking/blob/master/command.asm#L360-L372">The shell a DOS program could overwrite</a></dt>
+          <dd>On DOS 1.x, a program that needs enough memory can overwrite the part of <code>COMMAND.COM</code> that reads the next command. When the program exits, the resident part of the shell computes a checksum. A match brings the prompt straight back. A mismatch sends DOS to disk to reload the missing code.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/pcdos11-hacking/blob/master/hello.z80">Hello from Z80 on an 8086</a></dt>
+          <dd><code>HELLO.Z80</code> prints its greeting with a CP/M-style <code>CALL 5</code> and a string ending in a dollar sign. Three Seattle Computer Products tools turn it into a native DOS program. <code>TRANS</code> translates the assembly source to 8086, <code>ASM</code> assembles it, and <code>HEX2BIN</code> writes <code>HELLO.COM</code>. <a href="https://github.com/tsupplis/pcdos11-hacking/blob/master/mkhello.bat">Build batch file</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/msdos40-kernel/blob/main/test/check_dir32">The directory that crossed sector 65,535</a></dt>
+          <dd>Microsoft’s PD0255 patch fixed directory creation and file appends near the 32 MiB boundary. The regression test creates three directories named <code>BEFORE</code>, <code>CROSS</code> and <code>AFTER</code>. On this FAT16 volume, <code>CROSS</code> starts at sector <code>FFFFh</code>. Its second sector is <code>10000h</code>. The test compares the disk image byte for byte to catch a write that went to the wrong sector.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/msdos40-kernel/blob/main/kernel/himem/a20.asm#L119-L172">Why HIMEM talks to the keyboard controller</a></dt>
+          <dd>On an IBM AT the keyboard controller can switch address line A20. After asking it to open the gate, <code>HIMEM.SYS</code> checks two bytes exactly 1 MiB apart. If they already differ, the gate is open. If they match, HIMEM briefly flips the low byte, reads the high one again, and restores the original. If both changed, the two addresses still reach the same byte of RAM.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/pcdos11-hacking/blob/master/dos.asm#L4528-L4548">Where was “high memory” in DOS 1.x?</a></dt>
+          <dd>The project’s PC-DOS 1.1 build loads the resident kernel and shell low. Its MS-DOS 1.25 build sets <code>HIGHMEM</code> and copies 6,784 bytes of resident code and data to the top of conventional RAM. Applications start lower and have the same maximum allocation. In the later 4.01N rebuild, <code>DOS=HIGH</code> with HIMEM can free conventional RAM by putting kernel code above 1 MiB.
+            <table class="dos-layouts" aria-label="Selected memory regions from lower to higher addresses">
+              <thead><tr><th scope="col">Build</th><th scope="col">Lower addresses</th><th scope="col">Higher addresses</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1.1 low</th><td>Resident DOS and shell</td><td>Application space</td></tr>
+                <tr><th scope="row">1.25 high</th><td>Application space</td><td>Resident DOS and shell at the top of conventional RAM</td></tr>
+                <tr><th scope="row">4.01N with HMA</th><td>Resident data and application space</td><td>Movable kernel code above 1 MiB</td></tr>
+              </tbody>
+            </table>
+            <a href="https://github.com/tsupplis/pcdos11-hacking#high-memory-layout">DOS 1.x layout</a> · <a href="https://github.com/tsupplis/msdos40-kernel#at-memory-layout">4.01N memory map</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/pcdos11-hacking/blob/master/command.asm#L51-L59">One DOS source tree, two prompts</a></dt>
+          <dd>Boot PC-DOS 1.1 and drive A greets you with <code>A&gt;</code>. Boot MS-DOS 1.25 and you get <code>A:</code>. Both builds assemble the same <code>DOS.ASM</code> kernel and <code>COMMAND.ASM</code> shell. The shell prints the drive letter followed by one assembly-time constant, <code>SYM</code>. Why does IBM’s prompt look so much like CP/M? Tim Paterson recalled, “IBM wanted CP/M prompts.” <a href="https://github.com/tsupplis/pcdos11-hacking/blob/master/command.asm#L729-L736">Prompt output</a> · <a href="https://github.com/tsupplis/pcdos11-hacking#rebuilt-system-components">Build sources</a> · <a class="project-website" href="https://www.1000bit.it/storia/perso/tim_paterson_e.asp">1983 Softalk interview</a>.</dd>
         </div>
       </dl>
     </section>
