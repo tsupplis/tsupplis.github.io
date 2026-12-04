@@ -69,6 +69,11 @@
     dt { font-weight: 600; }
     dd { margin: 0; color: var(--secondary); }
     .machines { margin-top: 1.5rem; }
+    @media (min-width: 46.001rem) {
+      .machines > figure:last-child:nth-child(odd) {
+        grid-column: 1 / -1; width: calc((100% - 1rem) / 2); justify-self: center;
+      }
+    }
     .machines figcaption span { display: block; margin-top: .3rem; font-size: .875rem; line-height: 1.5; }
     .machines figcaption a { display: inline; }
     .runtime-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
@@ -307,6 +312,10 @@
           <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/DEC_Rainbow_100.jpg/500px-DEC_Rainbow_100.jpg" width="300" alt="DEC Rainbow 100 at Citilab">
           <figcaption>DEC Rainbow 100<span><a href="https://commons.wikimedia.org/wiki/File:DEC_Rainbow_100.jpg">David Alcubierre, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span></figcaption>
         </figure>
+        <figure>
+          <img src="images/zenith-z120.jpg" width="300" alt="Zenith Z-120 with its built-in monitor, keyboard and floppy drives">
+          <figcaption>Heath/Zenith Z-100 (Z-120 all-in-one)<span><a href="https://vintagecomputers.sdfeu.org/cpm/z100.htm">Photograph from 1980s Vintage Computers</a></span></figcaption>
+        </figure>
       </div>
       <h3>Historical systems</h3>
       <dl>
@@ -322,9 +331,18 @@
           <dt>DEC Rainbow 100</dt>
           <dd>DEC called its system CP/M-86/80. It automatically selected the Z80A or the 8088 for the application. <a href="https://bitsavers.org/pdf/dec/rainbow/Rainbow_Handbook_1984.pdf#page=191">Rainbow Handbook</a></dd>
         </div>
+        <div>
+          <dt><a href="https://vintageapple.org/byte/pdf/198305_Byte_Magazine_Vol_08-05_The_Electronic_Office.pdf#page=97">Octagon Board 8/16</a></dt>
+          <dd>Octagon paired a Z80-compatible NSC-800 with an 8088 on one S-100 board. Its editions of Concurrent CP/M-86 and MP/M-86 could run 8-bit and 16-bit applications concurrently.</dd>
+        </div>
+        <div>
+          <dt>Heath/Zenith Z-100</dt>
+          <dd>The Z-100 paired an Intel 8085 with an 8088. Heath/Zenith CP/M-86 1.10 may have run both 8-bit CP/M applications and native 16-bit programs. This is not fully verified though...<a href="https://bitsavers.trailing-edge.com/pdf/zenith/z100/Z-100_Technical_Manual_Part_1.pdf#page=9">Zenith technical manual</a> · <a href="https://www.pestingers.net/pdfs/remark-scans/1984/remark-volume5-issue6-1984.pdf#page=23">Heath Users’ Group release 1.10 patch notes</a></dd>
+        </div>
       </dl>
       <p>CompuPro’s Concurrent DOS 8-16 guide describes how its shell invoked SWITCH for an 8-bit program. SWITCH allocated a 64 KiB segment and translated CP/M 2.2 calls into host calls. In the PC shell, users prefixed an 8-bit filename with <code>8</code> so it could be distinguished from a DOS program. CompuPro advertised a 62K application area for its earlier MP/M 8-16. <a href="https://www.hartetechnologies.com/manuals/CompuPro/CDOS_Installation_guide.pdf#page=37">SWITCH and shell conventions</a> · <a href="https://www.worldradiohistory.com/Archive-Byte/80s/Byte-1982-05.pdf#page=135">CompuPro advertisement</a></p>
-      <p>All three projects provide a 62 KiB transient program area for CP/M 2.2 applications. A NEC V20/V30 can execute 8080 instructions in hardware. On an 8086/8088 or a V20/V30, <code>RUNZ80</code> executes Z80 instructions in software. Both paths use the host’s file and console services.</p>
+      <p>All three OS projects provide a 62 KiB transient program area for CP/M 2.2 applications. A NEC V20/V30 can execute 8080 instructions in hardware. On an 8086/8088 or a V20/V30, <code>RUNZ80</code> executes Z80 instructions in software. Both paths use the host’s file and console services.</p>
+      <p>Both concurrent OSes manage at system level CALLN/RETI Opcodes, ensuring that multiple 8080 programs can execute without conflicts in a multiprocess environment.</p>
       <div class="runtime-examples">
       <figure class="turbo-example">
         <a href="images/mbasic-80.png"><img src="images/mbasic-80.png" loading="lazy" alt="View full-size screenshot of Microsoft BASIC-80 running natively on Concurrent CP/M-816"></a>
@@ -339,7 +357,7 @@
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-kernel">CP/M-816</a></dt>
-          <dd>The experimental CP/M-816 kernel accepts an 8080 <code>.COM</code> directly on a V20/V30. Both maintained PC kernels can use <code>RUNZ80</code>.</dd>
+          <dd>The experimental CP/M-816 kernel accepts an 8080 <code>.COM</code> directly on a V20/V30. Both maintained PC kernels can use <code>RUNZ80</code>. <a href="https://www.ceibo.com/eng/datasheets/NEC-V20-V30-Users-Manual.pdf#page=33">NEC V20/V30 mode switching</a></dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/ccpm86-kernel">Concurrent CP/M-816</a></dt>
