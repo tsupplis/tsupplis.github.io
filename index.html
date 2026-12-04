@@ -302,6 +302,7 @@
     </section>
     <section class="history">
       <h2 id="cpm-816">CP/M-816</h2>
+      <p>Our IBM PC/XT port gets its 8080 support from the V20-MBC contributors’ CP/M-86/80 BIOS. It uses the NEC V20’s hardware 8080 mode to run CP/M-80 applications under CP/M-86. <a href="https://github.com/tsupplis/cpm86-kernel/blob/main/mbc816.a86">V20-MBC BIOS source</a></p>
       <p>CompuPro sold systems that ran existing CP/M-80 applications alongside native 16-bit software. The closest historical counterpart to our CCP/M-816 is its Concurrent CP/M 8-16.</p>
       <div class="gallery machines">
         <figure>
@@ -315,6 +316,10 @@
         <figure>
           <img src="images/zenith-z120.jpg" width="300" alt="Zenith Z-120 with its built-in monitor, keyboard and floppy drives">
           <figcaption>Heath/Zenith Z-100 (Z-120 all-in-one)<span><a href="https://vintagecomputers.sdfeu.org/cpm/z100.htm">Photograph from 1980s Vintage Computers</a></span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/cpm86-kernel-v20mbc.png" width="300" alt="V20-MBC single-board computer">
+          <figcaption>V20-MBC<span><a href="https://hackaday.io/project/170924-v20-mbc-a-v20-8088-8080-cpu-homebrew-computer">Just4Fun’s V20-MBC project</a></span></figcaption>
         </figure>
       </div>
       <h3>Historical systems</h3>
@@ -339,8 +344,13 @@
           <dt>Heath/Zenith Z-100</dt>
           <dd>The Z-100 paired an Intel 8085 with an 8088. Heath/Zenith CP/M-86 1.10 may have run both 8-bit CP/M applications and native 16-bit programs. This is not fully verified though...<a href="https://bitsavers.trailing-edge.com/pdf/zenith/z100/Z-100_Technical_Manual_Part_1.pdf#page=9">Zenith technical manual</a> · <a href="https://www.pestingers.net/pdfs/remark-scans/1984/remark-volume5-issue6-1984.pdf#page=23">Heath Users’ Group release 1.10 patch notes</a></dd>
         </div>
+        <div>
+          <dt>Fujitsu FM-11 and FM-16s</dt>
+          <dd>With a Z80 card installed, Fujitsu’s <code>RUN85</code> command let CP/M-86 users launch CP/M-80 programs on the Z80. The card came standard on the FM-16s. <a href="https://haserin09.la.coocan.jp/cpucard.html">FM-11 and FM-16s CPU cards and software (Japanese)</a></dd>
+        </div>
       </dl>
       <p>CompuPro’s Concurrent DOS 8-16 guide describes how its shell invoked SWITCH for an 8-bit program. SWITCH allocated a 64 KiB segment and translated CP/M 2.2 calls into host calls. In the PC shell, users prefixed an 8-bit filename with <code>8</code> so it could be distinguished from a DOS program. CompuPro advertised a 62K application area for its earlier MP/M 8-16. <a href="https://www.hartetechnologies.com/manuals/CompuPro/CDOS_Installation_guide.pdf#page=37">SWITCH and shell conventions</a> · <a href="https://www.worldradiohistory.com/Archive-Byte/80s/Byte-1982-05.pdf#page=135">CompuPro advertisement</a></p>
+      <p>An earlier <code>RUN85</code> design for the 8085/8088 pair parallels our <code>RUN80</code>. The 8085 executes the application and hands BDOS calls to CP/M-86 on the 8088. The design allows a 62 KiB transient program area and describes one host process per 8085 application under MP/M-86. <a href="https://archive.computerhistory.org/resources/access/text/2016/12/102762506-05-01-acc.pdf#page=119">Memory layout</a> · <a href="https://archive.computerhistory.org/resources/access/text/2016/12/102762506-05-01-acc.pdf#page=123">BDOS call path</a> · <a href="https://archive.computerhistory.org/resources/access/text/2016/12/102762506-05-01-acc.pdf#page=127">MP/M-86 process model</a></p>
       <p>All three OS projects provide a 62 KiB transient program area for CP/M 2.2 applications. A NEC V20/V30 can execute 8080 instructions in hardware. On an 8086/8088 or a V20/V30, <code>RUNZ80</code> executes Z80 instructions in software. Both paths use the host’s file and console services.</p>
       <p>Both concurrent OSes manage at system level CALLN/RETI Opcodes, ensuring that multiple 8080 programs can execute without conflicts in a multiprocess environment.</p>
       <div class="runtime-examples">
