@@ -293,8 +293,36 @@
       <h2 id="hacks-and-patches">Hacks and Patches and Fun</h2>
       <dl>
         <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/pli/pli-ref.md">A rare appearance of PL/I in Concurrent CP/M-86</a></dt>
+          <dd>PL/I turns up in an unlikely place among the Concurrent CP/M-86 utilities. Digital Research used it for <code>INITDIR</code>, the command that makes room for directory timestamps. The rebuild still compiles the original PL/I and links it with two RASM-86 support modules. <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/commands/initdir/initdir.pli">Original PL/I source</a> · <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/commands/initdir/Makefile">Build recipe</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/advent">Colossal Cave on CP/M-86</a></dt>
+          <dd>Mount <code>ports2.img</code> and run <code>ADVENT</code> from the drive that holds <code>ADVENT.DAT</code>. This port comes from Jim Gillogly’s 1977 C rewrite of Crowther and Woods’s Adventure. Type <code>SUSPEND</code> to save your game, then pass the save filename to <code>ADVENT</code> to resume. The save routine writes the game state and the cave’s travel lists. <a href="https://github.com/tsupplis/cpm86-ports/blob/main/advent/save.c">Save and restore source</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/ccpm86-kernel/tree/main/commands/window">Where did window zero go?</a></dt>
+          <dd>The same C source builds WINDOW and WMENU for Concurrent CP/M-86 3.1 and Concurrent DOS 4.1. A BDOS version call tells the programs whether to number the four windows 0–3 or 1–4. Start WMENU and press Ctrl+Alt+Esc to see the numbering on each system.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cdos41-kernel#comparison-with-dos-plus-12">When a pipe was a temporary file</a></dt>
+          <dd>In DOS Plus 1.2, <code>command1 | command2</code> passes the first command’s output to the second through a temporary file. The Concurrent DOS 4.1 rebuild brings CP/M-Plus-style console redirection to both native and DOS programs. Use <code>PUT</code> to capture output and <code>GET</code> to feed input from a file.</dd>
+        </div>
+        <div>
           <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/asm/asm-tutorial.md">How to assemble a CP/M-86 program</a></dt>
           <dd>How do you turn an <code>.A86</code> source file into a runnable <code>.CMD</code>? Build working examples with ASM86 and GENCMD, or assemble separate modules with RASM-86 and link them with LINK-86. The guide shows what the loader puts in each segment register, how much stack you get, and why a buffer at the end of a segment may need a minimum allocation in the CMD header. <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/asm/asm-ref.md">Tool reference</a> · <a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/docs/asm">Buildable examples</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/debug/debug-ref.md#6-worked-example">From a hex address to a label in SID-86</a></dt>
+          <dd>The debugger guide uses a 16-byte Hello World. In DDT-86, <code>G,A</code> stops at offset <code>000Ah</code>, just before the BDOS print call. SID-86 can also load a <code>.SYM</code> file with <code>E</code>, so you can refer to an instruction by its assembly label when the symbol file contains it.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/asm/asm-tutorial.md#54-example--tail-uninitialized-buffer">A buffer the CP/M-86 loader can’t see</a></dt>
+          <dd>Reserve an uninitialized buffer at the end of a segment and ASM86 emits no bytes for it in the <code>.H86</code> file. GENCMD may then give the loader a segment size that ends before the buffer. Set the minimum with <code>DATA[Mn]</code>, where <code>n</code> is the number of 16-byte paragraphs the whole data segment needs.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cdos41-kernel#partitions">One hard disk, two filesystems</a></dt>
+          <dd>Put a native CP/M partition and a DOS FAT partition on the same disk. With A: and B: reserved for floppies, Concurrent DOS mounts FAT as C: and CP/M as D:, even if the CP/M partition comes first on disk. Try a directory listing on each drive from the same prompt.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/aztec43/clib-ref.md#5-system-interface-aztec-extensions">More than 64 KiB of data in CP/M-86 C</a></dt>
