@@ -124,7 +124,7 @@
       </div>
       <h3>Miscellaneous Themes</h3>
       <div class="pointers">
-        <a href="#hacks-and-patches">Hacks and Fun</a>
+        <a href="#hacks-and-patches">Hacks and Patches and Fun</a>
         <a href="#cpm-816">CP/M-816</a>
       </div>
     </nav>
@@ -288,7 +288,7 @@
       </dl>
     </section>
     <section>
-      <h2 id="hacks-and-patches">Hacks and patches</h2>
+      <h2 id="hacks-and-patches">Hacks and Patches and Fun</h2>
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/src/turbo/tpc">Turbo Pascal 3.0 as a CLI compiler</a></dt>
@@ -329,6 +329,30 @@
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/vtl2">VTL-2: a Very Tiny Language</a></dt>
           <dd>One 8080 assembly source builds two interpreters: a CP/M-80 <code>.COM</code> and, through Digital Research’s XLT86 translator, a native CP/M-86 <code>.CMD</code>. One detail surfaced in translation: the original decimal printer used the next instruction’s opcode as an end-of-table marker. The <a href="https://altairclone.com/downloads/roms/VTL-2%20%28Very%20Tiny%20Language%29/VTL-2%20Manual.pdf#page=2">Altair 8800 manual by Gary Shannon and Frank McCoy</a> describes a language that fit in 768 bytes of ROM.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/edlin">Taking EDLIN from PC DOS back to CP/M-86</a></dt>
+          <dd>We started with assembly source that rebuilds the IBM PC DOS 1.1 <code>EDLIN.COM</code> byte for byte. The original editing routines now run on CP/M-86 1.1. The port adapts how EDLIN starts, finds its editing buffer and reads and writes files.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/setboot">One Hello World for DOS and CP/M-86</a></dt>
+          <dd>Both systems start the same 8086 code at <code>0100h</code>. MULTIOS inspects the 256 bytes the loader left below it to decide whether to print through DOS or BDOS. <a href="https://github.com/tsupplis/cpm86-cmdtools#bin2cmd-usage">bin2cmd</a> wraps the flat binary as a CP/M-86 CMD.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-hacking/blob/main/ripple.c">Drawing a 3D ripple on an XT</a></dt>
+          <dd>To hide the mesh behind each crest, RIPPLE remembers the highest pixel drawn in each of the 640 VGA screen columns. Only points above that skyline are visible in the next strip. <a href="https://github.com/tsupplis/cpm86-hacking/blob/main/images/ripple.png">See the ripple</a>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-hacking/blob/main/qdemo.c">IPCs on Concurrent CP/M?</a></dt>
+          <dd>Processes could exchange messages by opening a named BDOS queue. QDEMO plays both ends: it creates a one-slot queue, writes eight bytes, tries a second write while the queue is full, then reads the first message back and checks it. The same demo runs on Concurrent DOS 4.1.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/modem9#pce-testing">A null-modem cable made of TCP</a></dt>
+          <dd>Two emulated XTs each see a COM2 port. PCE connects the ports over TCP, and the original MODEM9 sends files over that link using XMODEM at 2400 baud. Files transferred in both directions between CP/M-86 and each of Concurrent CP/M-86 and Concurrent DOS 4.1.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/frag">Two blocks or block 513?</a></dt>
+          <dd>A CP/M directory entry has 16 bytes for its allocation map. On a small disk, <code>01 02</code> means blocks 1 and 2. On a larger disk the same bytes form one little-endian word, block 513. FRAG reads the disk parameter block to tell which map it has.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/pce-286/blob/main/doc/ibmxt-config.md#experimental-µpd9002-cpu">An IBM XT with a µPD9002</a></dt>
