@@ -291,8 +291,8 @@
       <h2 id="hacks-and-patches">Hacks and patches</h2>
       <dl>
         <div>
-          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/src/turbo/tpc">Turbo Pascal 3.0</a></dt>
-          <dd>Compile a Turbo Pascal 3.0 program from the CP/M-86 or DOS command line. The patched compiler exits when it finishes bypassing the IDE, so a build script can call it directly.</dd>
+          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/src/turbo/tpc">Turbo Pascal 3.0 as a CLI compiler</a></dt>
+          <dd>Compile a Turbo Pascal 3.0 program from the CP/M-86 or DOS command line. The patched compiler exits when it finishes bypassing the IDE, so a build script can call it directly. In the same way, Turbo Pascal can be patched to be a super wordstar-like editor, allowing direct text manipulation without entering the full IDE.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-crossdev/tree/main/src/drbasic">Digital Research Personal BASIC 1.2</a></dt>
@@ -317,6 +317,14 @@
         <div>
           <dt><a href="https://github.com/tsupplis/cdos41-kernel/blob/main/patches.md#fat-names-case-insensitive-matching-and-modern-case-metadata">The FAT file that ERA couldn’t delete</a></dt>
           <dd>We reproduced filename handling and deletion problems with lowercase and long FAT names on Concurrent DOS and DOS Plus. The Concurrent DOS 4.1 fix lets ERA match lowercase 8.3 names. A related trap affected imports: the FAT flag for a lowercase extension could become a CP/M F4 attribute. If PIP picked it up on drive D, <code>SET D:PIP.CMD [F4=OFF]</code> clears it on the CP/M copy.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-speedstart#readme">SpeedStart’s hidden ninth sector</a></dt>
+          <dd>The 1983 DR Logo demo uses eight sectors per track for CP/M. At startup, the boot sector reads a ninth sector on track 0 to load the second-stage loader for <code>SPEED.STR</code>. An ordinary 160 KB copy preserves every CP/M file but skips that sector, so the copy won’t boot. The “super secure” encoding flips every bit of the kernel code and XORs each 16-bit word of Logo’s code with <code>A5B4h</code>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cdos41-kernel/tree/main/commands/chkcpmfs">Writing a new disk checker in PL/M-86</a></dt>
+          <dd>PL/M was the main language of the CP/M family. Digital Research wrote almost all of CP/M 3 in PL/M and used it extensively in CP/M-86 and Concurrent CP/M-86. We used it again for <code>CHKCPMFS</code>: the same source checks disk allocation on CP/M-86, Concurrent CP/M-86 and Concurrent DOS 4.1. See Intel’s <a class="project-website" href="https://www.bitsavers.org/pdf/intel/ISIS_II/121636-002_PLM86_Users_Guide_Nov81.pdf">PL/M-86 User’s Guide (1981)</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/vtl2">VTL-2: a Very Tiny Language</a></dt>
