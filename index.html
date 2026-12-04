@@ -242,11 +242,23 @@
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/ndbm">ndbm</a></dt>
-          <dd>Use the 2.11BSD hashed key-value database library from C on CP/M-86. The included <code>keydb</code> command can add, retrieve, delete, and list records from the prompt.</dd>
+          <dd><a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> brings the 2.11BSD hashed key-value database library to C programs on CP/M-86. The included <code>keydb</code> command can add, retrieve, delete, and list records from the prompt.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/figforth">fig-forth</a></dt>
+          <dd>Native fig-FORTH 1.0 in <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> stores Forth screens in block files. Start with the example screens in <code>DEMO.BLK</code>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/focal">focal</a></dt>
+          <dd>The FOCAL-81 interpreter in <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> includes programs for the queens puzzle and a prime sieve.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/xlisp">xlisp</a></dt>
+          <dd>Run David Betz’s Lisp interpreter from <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> and try the included <code>DEMO.LSP</code>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/msdos40-kernel/tree/main/gwbasic">gwbasic 4.01N</a></dt>
-          <dd>Develop and run BASIC programs on MS-DOS 4.01N with a source-built <code>GWBASIC.EXE</code>. The project checks compatibility with GW-BASIC 3.23 by exchanging programs and data files in both directions.</dd>
+          <dd>Develop and run BASIC programs on MS-DOS 4.01N with a source-built <code>GWBASIC.EXE</code>. The project checks compatibility with GW-BASIC 3.23 by exchanging programs and data files in both directions. Part of <a href="https://github.com/tsupplis/msdos40-kernel">msdos40-kernel</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-msbasic">cpm86-msbasic</a></dt>
@@ -254,7 +266,7 @@
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/yacc">yacc</a></dt>
-          <dd>Generate a C parser from a grammar on CP/M-86 with a port of the classic Unix parser generator.</dd>
+          <dd>Generate a C parser from a grammar on CP/M-86 with a port of the classic Unix parser generator. Part of <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/zxcc-htc">zxcc-htc</a></dt>
@@ -269,8 +281,8 @@
           <dd>Run period compilers and assemblers on a Unix host to build software for CP/M-86 and DOS. The collection includes Aztec C, Pascal MT+, and Digital Research Fortran-77.</dd>
         </div>
         <div>
-          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/aztec43/acc.md">Aztec C 4.3 compiler</a></dt>
-          <dd>Part of <code>cpm86-crossdev</code>, the <code>acc</code> driver compiles, assembles, and links C programs for CP/M-86 and DOS. It runs on Unix through emu2 and on DOS 2.x. <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/aztec43/clib-ref.md">C library reference</a>.</dd>
+          <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/aztec43/acc.md">aztec c 4.3 compiler</a></dt>
+          <dd>Part of <a href="https://github.com/tsupplis/cpm86-crossdev">cpm86-crossdev</a>, the <code>acc</code> driver compiles, assembles, and links C programs for CP/M-86 and DOS. It runs on Unix through emu2 and on DOS 2.x. <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/aztec43/clib-ref.md">C library reference</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-hacking">cpm86-hacking</a></dt>
@@ -278,7 +290,7 @@
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-hacking/blob/master/api.md">util.lib</a></dt>
-          <dd>A C library for CP/M-86 programs with helpers for BDOS calls, console I/O, directory access, graphics, and command chaining. The API reference lists the headers and function signatures, including routines for working with CMD segments.</dd>
+          <dd>A C library for CP/M-86 programs with helpers for BDOS calls, console I/O, directory access, graphics, and command chaining. The API reference lists the headers and function signatures, including routines for working with CMD segments. <a href="https://github.com/tsupplis/cpm86-hacking">cpm86-hacking</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-cmdtools">cpm86-cmdtools</a></dt>
@@ -291,6 +303,10 @@
       </dl>
       <h3>Applications and examples</h3>
       <dl>
+        <div>
+          <dt><a href="https://github.com/tsupplis/msdos40-kernel/tree/main/edit">edit</a></dt>
+          <dd>A full-screen DOS text editor derived from Kilo, included in <a href="https://github.com/tsupplis/msdos40-kernel">msdos40-kernel</a>. It uses the PC BIOS for keyboard input and display, and supports text selection, search and replace, and undo. Press F1 for keyboard help.</dd>
+        </div>
         <div>
           <dt><a href="https://github.com/tsupplis/rpn">rpn</a></dt>
           <dd>A reverse Polish notation calculator and small programming language written in C, with builds for CP/M-86, DOS, and Unix. Use it interactively or write scripts with variables, functions, and control flow. The examples include Euclid’s algorithm, and <code>librpn</code> lets you embed the interpreter in a C program.</dd>
