@@ -122,7 +122,11 @@
         <a href="https://github.com/tsupplis/cpm86-hacking">Examples and libraries for CP/M-86</a>
         <a href="https://github.com/tsupplis/cpm86-msbasic">BASIC for CP/M-86 and DOS</a>
       </div>
-      <p class="pointers"><a href="#cpm-816">CP/M-816 history and compatibility</a></p>
+      <h3>Miscellaneous Themes</h3>
+      <div class="pointers">
+        <a href="#hacks-and-patches">Hacks and Fun</a>
+        <a href="#cpm-816">CP/M-816</a>
+      </div>
     </nav>
     <section>
       <h2>Timeline of OSes</h2>
@@ -157,8 +161,8 @@
           <figcaption>Rose graphics demo <span>· Concurrent DOS 4.1</span></figcaption>
         </figure>
         <figure>
-          <a href="images/cdos41-hdmaint.png" aria-label="View full-size HDMAINT screenshot"><img loading="lazy" src="images/cdos41-hdmaint.png" alt="Hard disk maintenance menu with partition and bootstrap options"></a>
-          <figcaption>HDMAINT <span>· Concurrent DOS 4.1</span></figcaption>
+          <a href="images/ccpm86-dskmaint.png" aria-label="View full-size DSKMAINT screenshot"><img loading="lazy" src="images/ccpm86-dskmaint.png" alt="PCE window showing the Concurrent CP/M diskette maintenance menu"></a>
+          <figcaption>DSKMAINT <span>· Concurrent CP/M-86</span></figcaption>
         </figure>
         <figure>
           <a href="images/cdos41-kernel-fm.png" aria-label="View full-size File Manager screenshot"><img loading="lazy" src="images/cdos41-kernel-fm.png" alt="File Manager running on Concurrent DOS 4.1"></a>
@@ -301,6 +305,18 @@
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-make">MAKE on CP/M-86</a></dt>
           <dd>How do you run an incremental build when CP/M-86 1.1 has no file timestamps and cannot spawn a child process? <code>TS</code> records timestamps in an <code>ndbm</code> database. <code>MAKE</code> saves its place in <code>MAKE.STA</code> and pushes commands directly onto the <code>$$$.SUB</code> stack. The command processor runs them and calls MAKE back to continue the build.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/media/README.md#build-pipeline">Reading and writing 320K CP/M floppies</a></dt>
+          <dd>CP/M follows cylinders 0–39 on the first side, then 39–0 on the second. A raw PC image stores both heads of each cylinder together. For this 320K format, cpmtools expects tracks in CP/M logical order. Its disk definition describes the filesystem but cannot untwist the raw image. Use <code>cpm86twist.py untwist</code> before reading or editing a copy with cpmtools. After edits, use <code>twist</code> to restore physical track order for the emulator or drive. Use <code>cpm86-320</code> for CP/M-86 and <code>ccpm86-320</code> for Concurrent CP/M and Concurrent DOS. <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/tools/cpm86twist.py">Conversion script</a> · <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/media/diskdefs">Disk definitions</a></dd>
+        </div>
+        <div>
+          <dt><a class="project-website" href="https://www.seasip.info/Cpm/dosplus_exe.html">When DOS jumps into the EXE header</a></dt>
+          <dd>John Elliott traced a DOS Plus 1.2 crash to a loader that rounded the EXE header down to a 512-byte boundary. The same bug reached back to PC-MODE. The Concurrent CP/M-86 and Concurrent DOS 4.1 fixes use the exact header length, even when the program starts partway through a CP/M record.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cdos41-kernel/blob/main/patches.md#fat-names-case-insensitive-matching-and-modern-case-metadata">The FAT file that ERA couldn’t delete</a></dt>
+          <dd>We reproduced filename handling and deletion problems with lowercase and long FAT names on Concurrent DOS and DOS Plus. The Concurrent DOS 4.1 fix lets ERA match lowercase 8.3 names. A related trap affected imports: the FAT flag for a lowercase extension could become a CP/M F4 attribute. If PIP picked it up on drive D, <code>SET D:PIP.CMD [F4=OFF]</code> clears it on the CP/M copy.</dd>
         </div>
       </dl>
     </section>
