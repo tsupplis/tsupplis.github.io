@@ -318,6 +318,10 @@
           <dt><a href="https://github.com/tsupplis/cdos41-kernel/blob/main/patches.md#fat-names-case-insensitive-matching-and-modern-case-metadata">The FAT file that ERA couldn’t delete</a></dt>
           <dd>We reproduced filename handling and deletion problems with lowercase and long FAT names on Concurrent DOS and DOS Plus. The Concurrent DOS 4.1 fix lets ERA match lowercase 8.3 names. A related trap affected imports: the FAT flag for a lowercase extension could become a CP/M F4 attribute. If PIP picked it up on drive D, <code>SET D:PIP.CMD [F4=OFF]</code> clears it on the CP/M copy.</dd>
         </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/vtl2">VTL-2: a Very Tiny Language</a></dt>
+          <dd>One 8080 assembly source builds two interpreters: a CP/M-80 <code>.COM</code> and, through Digital Research’s XLT86 translator, a native CP/M-86 <code>.CMD</code>. One detail surfaced in translation: the original decimal printer used the next instruction’s opcode as an end-of-table marker. The <a href="https://altairclone.com/downloads/roms/VTL-2%20%28Very%20Tiny%20Language%29/VTL-2%20Manual.pdf#page=2">Altair 8800 manual by Gary Shannon and Frank McCoy</a> describes a language that fit in 768 bytes of ROM.</dd>
+        </div>
       </dl>
     </section>
     <section class="history">
