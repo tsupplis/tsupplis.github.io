@@ -322,6 +322,10 @@
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/vtl2">VTL-2: a Very Tiny Language</a></dt>
           <dd>One 8080 assembly source builds two interpreters: a CP/M-80 <code>.COM</code> and, through Digital Research’s XLT86 translator, a native CP/M-86 <code>.CMD</code>. One detail surfaced in translation: the original decimal printer used the next instruction’s opcode as an end-of-table marker. The <a href="https://altairclone.com/downloads/roms/VTL-2%20%28Very%20Tiny%20Language%29/VTL-2%20Manual.pdf#page=2">Altair 8800 manual by Gary Shannon and Frank McCoy</a> describes a language that fit in 768 bytes of ROM.</dd>
         </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/pce-286/blob/main/doc/ibmxt-config.md#experimental-µpd9002-cpu">An IBM XT with a µPD9002</a></dt>
+          <dd>NEC shipped this unusual CPU in the <a class="project-website" href="https://support.nec-lavie.jp/support/product/data/spec/cpu/b048-1.html">PC-88VA2</a>. It could execute both V30-compatible x86 code and Z80 instructions. Select <code>model = "upd9002"</code> in pce-286 and the emulated XT can run unmodified Z80 CP/M 2.2 <code>.COM</code> programs across all three systems. Launch them by name on CP/M-816 or Concurrent CP/M-816 in native mode. Use <code>RUN80 NAME.COM</code> in Concurrent CP/M-816 PC-MODE and Concurrent DOS 4.1, where a bare <code>.COM</code> selects DOS.</dd>
+        </div>
       </dl>
     </section>
     <section class="history">
