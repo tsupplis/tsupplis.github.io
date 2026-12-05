@@ -224,6 +224,10 @@
           <dd>This rebuild of CP/M-86 1.1 brings Y2K fixes to the IBM PC and XT. On a V20 or V30, the CP/M-816 variant also runs 8-bit CP/M programs.</dd>
         </div>
         <div>
+          <dt><a href="https://github.com/tsupplis/cpm80-kernel">cpm80-kernel</a></dt>
+          <dd>This companion to CP/M-86 1.1 boots standalone CP/M-80 2.2 on IBM PC compatibles with a NEC V20 or V30. It supports floppies and existing CP/M-86 hard-disk volumes. An optional boot selector lets you dual-boot with your own CP/M-86 1.1 kernel.</dd>
+        </div>
+        <div>
           <dt><a href="https://github.com/tsupplis/ccpm86-kernel">ccpm86-kernel</a></dt>
           <dd>On a NEC V20 or V30, Concurrent CP/M-86 3.1 boots as Concurrent CP/M-816 and runs 8080 CP/M programs alongside native CP/M-86 commands. Separately, the PC-MODE edition adds support for DOS programs on the 8086, 8088, V20, and V30.</dd>
         </div>
@@ -557,6 +561,7 @@
       </figure>
       </div>
       <h3 id="on-the-ibm-pc-and-xt-today">On the IBM PC and XT today</h3>
+      <p>The standalone CP/M-80 2.2 kernel uses the same boot loader as CP/M-86. On a NEC V20 or V30, the optional selector can boot either kernel from the same floppy. <a href="https://github.com/tsupplis/cpm80-kernel#boot">cpm80-kernel boot options</a></p>
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-kernel">CP/M-816</a></dt>
@@ -674,10 +679,6 @@
         <div>
           <dt>8087 support for GW-BASIC and MBASIC</dt>
           <dd>Let both interpreters use an Intel 8087 for suitable floating-point operations. Compare the results with the software math routines to check compatibility.</dd>
-        </div>
-        <div>
-          <dt>CP/M-80 on the NEC V20</dt>
-          <dd>Boot CP/M-80 on the V20 and give it access to floppy and hard-disk storage. The project would bring disk-backed CP/M-80 sessions to the same hardware used for the CP/M-816 experiments.</dd>
         </div>
         <div>
           <dt>XMS, UMB, and EMS support for Concurrent DOS</dt>
