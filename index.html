@@ -63,6 +63,13 @@
     .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain;
       border: 1px solid var(--line); background: #101010; margin-bottom: .75rem; }
     h3 { font-size: 1.25rem; letter-spacing: -.03em; margin: 2.5rem 0 .6rem; }
+    .os-lineages { display: grid; gap: .55rem; margin: .8rem 0 1.2rem; }
+    .os-lineage, .os-lineage li { display: flex; align-items: center; gap: .6rem; }
+    .os-lineage { margin: 0; padding: 0; list-style: none; }
+    .os-lineage a { padding: .35rem .6rem; border: 1px solid var(--line); border-radius: .35rem;
+      background: #101010; font-size: .875rem; line-height: 1.35; text-decoration: none; }
+    .os-lineage a:hover { text-decoration: underline; }
+    .os-lineage span { color: var(--secondary); }
     dl { margin: 0; border-top: 1px solid #777; }
     dl div { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 1rem;
       padding: .8rem 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
@@ -96,6 +103,11 @@
       .timeline { grid-template-columns: 1fr 1fr; row-gap: 1.8rem; }
       .gallery { grid-template-columns: 1fr; gap: 1.6rem; }
       dl div { grid-template-columns: 1fr; gap: .2rem; }
+    }
+    @media (max-width: 38rem) {
+      .os-lineage:first-child, .os-lineage:first-child li { flex-direction: column; }
+      .os-lineage:first-child span { transform: rotate(90deg); }
+      .os-lineage:first-child a { text-align: center; }
     }
   </style>
 </head>
@@ -218,6 +230,18 @@
     <section>
       <h2>Project repositories</h2>
       <h3>Operating systems</h3>
+      <div class="os-lineages">
+        <ol class="os-lineage" role="list" aria-label="CP/M lineage">
+          <li><a href="https://github.com/tsupplis/cpm80-kernel">CP/M-80 2.2</a></li>
+          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/cpm86-kernel">CP/M-86 and CP/M-816 1.1</a></li>
+          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/ccpm86-kernel">Concurrent CP/M-86 and Concurrent CP/M-816 3.1</a></li>
+          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/cdos41-kernel">Concurrent DOS 4.1</a></li>
+        </ol>
+        <ol class="os-lineage" role="list" aria-label="DOS lineage">
+          <li><a href="https://github.com/tsupplis/pcdos11-hacking">PC-DOS 1.1</a></li>
+          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/msdos40-kernel">MS-DOS 4.01</a></li>
+        </ol>
+      </div>
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-kernel">cpm86-kernel</a></dt>
