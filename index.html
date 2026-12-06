@@ -411,7 +411,7 @@
           <dd>This patch lets you load a program from the CP/M-86 prompt with <code>BASIC HELLO.BAS</code>. Add <code>[R]</code> to run it immediately and return to CP/M-86 on normal completion.</dd>
         </div>
         <div>
-          <dt><a href="https://github.com/tsupplis/cpm86-msbasic#ibm-pc-standalone-rom">No IBM PC? Put Microsoft BASIC in ROM</a></dt>
+          <dt><a href="https://github.com/tsupplis/cpm86-msbasic#ibm-pc-standalone-rom">No IBM ROM BASICA? Put Microsoft BASIC in ROM</a></dt>
           <dd>Run <code>make rom</code> in <code>cpm86-msbasic</code> to turn the rebuilt Microsoft BASIC into <code>build/rom/mbasic.rom</code>. The packer gives each 8 KiB bank its own checksum so GLaBIOS recognizes all four in the XT’s 32 KiB Cassette BASIC window. Boot the supplied PCE setup and <code>INT 18h</code> takes you straight to BASIC’s <code>Ok</code> prompt. Type in a program and <code>SAVE "DEMO"</code> keeps it on the 320 KiB floppy image. <a href="https://github.com/tsupplis/cpm86-msbasic/blob/main/tools/mkrom.py">ROM packer</a> · <a href="https://github.com/tsupplis/cpm86-msbasic/tree/main/pce">Boot it in PCE</a>.</dd>
         </div>
         <div>
