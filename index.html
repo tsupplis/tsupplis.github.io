@@ -161,6 +161,10 @@
           <figcaption>Console windows <span>· Concurrent CP/M-86 3.1</span></figcaption>
         </figure>
         <figure>
+          <a href="images/ccpm86-kernel-basic.png" aria-label="View full-size Microsoft BASIC 5.50 screenshot"><img loading="lazy" src="images/ccpm86-kernel-basic.png" alt="Microsoft BASIC 5.50 running on Concurrent CP/M-86"></a>
+          <figcaption>Microsoft BASIC 5.50 <span>· Concurrent CP/M-86</span></figcaption>
+        </figure>
+        <figure>
           <a href="images/msdos40-boot-menu.png" aria-label="View full-size Startup banner and boot menu screenshot"><img loading="lazy" src="images/msdos40-boot-menu.png" alt="Version banner above three boot configurations"></a>
           <figcaption>Startup banner and boot menu <span>· MS-DOS 4.01N</span></figcaption>
         </figure>
@@ -173,10 +177,6 @@
           <figcaption>Turbo Pascal 1.00A <span>· PC DOS 1.1</span></figcaption>
         </figure>
         <figure>
-          <a href="images/cdos41-rose.png" aria-label="View full-size Rose graphics demo screenshot"><img loading="lazy" src="images/cdos41-rose.png" alt="Rose pattern drawn by the Concurrent DOS graphics demo"></a>
-          <figcaption>Rose graphics demo <span>· Concurrent DOS 4.1</span></figcaption>
-        </figure>
-        <figure>
           <a href="images/ccpm86-dskmaint.png" aria-label="View full-size DSKMAINT screenshot"><img loading="lazy" src="images/ccpm86-dskmaint.png" alt="PCE window showing the Concurrent CP/M diskette maintenance menu"></a>
           <figcaption>DSKMAINT <span>· Concurrent CP/M-86</span></figcaption>
         </figure>
@@ -185,24 +185,40 @@
           <figcaption>File Manager <span>· Concurrent DOS 4.1</span></figcaption>
         </figure>
         <figure>
-          <a href="images/ccpm86-kernel-basic.png" aria-label="View full-size Microsoft BASIC 5.50 screenshot"><img loading="lazy" src="images/ccpm86-kernel-basic.png" alt="Microsoft BASIC 5.50 running on Concurrent CP/M-86"></a>
-          <figcaption>Microsoft BASIC 5.50 <span>· Concurrent CP/M-86</span></figcaption>
-        </figure>
-        <figure>
-          <a href="images/cpm86-rogue.png" aria-label="View full-size Rogue screenshot"><img loading="lazy" src="images/cpm86-rogue.png" alt="Rogue running on CP/M-86"></a>
-          <figcaption>Rogue <span>· CP/M-86</span></figcaption>
-        </figure>
-        <figure>
           <a href="images/cpm86-kernel-menu.png" aria-label="View full-size Menu screenshot"><img loading="lazy" src="images/cpm86-kernel-menu.png" alt="Menu running on CP/M-86 1.1"></a>
           <figcaption>Menu <span>· CP/M-86 1.1</span></figcaption>
         </figure>
         <figure>
           <a href="images/cpm80-edix.png" aria-label="View full-size edix screenshot"><img loading="lazy" src="images/cpm80-edix.png" alt="edix editing a file on CP/M-80"></a>
-          <figcaption>edix <span>· CP/M-80</span></figcaption>
+          <figcaption>Edix <span>· CP/M-80</span></figcaption>
         </figure>
         <figure>
           <a href="images/cpm86-sheet.png" aria-label="View full-size sheet screenshot"><img loading="lazy" src="images/cpm86-sheet.png" alt="sheet showing expenses for food, travel and supplies"></a>
-          <figcaption>sheet <span>· CP/M-86</span></figcaption>
+          <figcaption>Sheet <span>· CP/M-86</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cdos41-rose.png" aria-label="View full-size Rose graphics demo screenshot"><img loading="lazy" src="images/cdos41-rose.png" alt="Rose pattern drawn by the Concurrent DOS graphics demo"></a>
+          <figcaption>Rose graphics demo <span>· Concurrent DOS 4.1</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cpm86-mandel.png" aria-label="View full-size Mandel screenshot"><img loading="lazy" src="images/cpm86-mandel.png" alt="Colored bands trace the boundary of the black Mandelbrot set"></a>
+          <figcaption>Mandel, the Mandelbrot set in VGA <span>· CP/M-86</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cpm86-foundry.png" aria-label="View full-size Foundry screenshot"><img loading="lazy" src="images/cpm86-foundry.png" alt="A blue piece falls toward stacked blocks in Foundry, with the next piece shown beside the well"></a>
+          <figcaption>Foundry, a falling-block puzzle <span>· CP/M-86</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cpm86-ports-sokoban.png" aria-label="View full-size Sokoban screenshot"><img loading="lazy" src="images/cpm86-ports-sokoban.png" alt="Six crates in a brick maze with their destination squares on the right"></a>
+          <figcaption>Sokoban <span>· CP/M-86</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/cpm86-rogue.png" aria-label="View full-size Rogue screenshot"><img loading="lazy" src="images/cpm86-rogue.png" alt="A red-eyed skull above the message that a hobgoblin killed the player"></a>
+          <figcaption>Rogue <span>· CP/M-86</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/ccpm816-mode.png" aria-label="View full-size CP/M-816 mode screenshot"><img loading="lazy" src="images/ccpm816-mode.png" alt="A V20 console runs Microsoft BASIC 5.50B, then BASIC-80 Rev. 5.21"></a>
+          <figcaption>CP/M-816 mode <span>· Concurrent CP/M-86 3.1</span></figcaption>
         </figure>
       </div>
     </section>
@@ -495,6 +511,10 @@
           <dd>At boot, MS-DOS 4.0 copies nine filenames and their version rules into resident memory. Run a program named <code>WIN200.BIN</code> and its first four version queries get 3.40. The fifth gets 4.00. While moving kernel code into high memory, we found that DOS had reserved 255 bytes for the one-byte query counter. <a href="https://github.com/tsupplis/msdos40-kernel/blob/main/kernel/SETVER.md">How DOS chooses the version</a>.</dd>
         </div>
         <div>
+          <dt><a href="https://github.com/tsupplis/pcdos11-hacking#standalone-debug-option-rom">DEBUG as an option ROM</a></dt>
+          <dd>The IBM PC BIOS starts this 8 KiB debugger during POST, before DOS loads. Run <code>make run-debugrom</code> in the project to try it in PCE. At the hyphen prompt, <code>V</code> lists the live interrupt vectors and <code>B</code> returns control to the BIOS to continue booting.</dd>
+        </div>
+        <div>
           <dt><a href="https://github.com/tsupplis/pcdos11-hacking#boot-time-monitor">Booting DOS from the SCP Monitor</a></dt>
           <dd>The diagnostic floppy starts in Seattle Computer Products’ 8086 Monitor. Inspect memory, then type <code>B</code> to boot PC DOS 1.1 or MS-DOS 1.25 from the same disk. The last 512 bytes of <code>MONITOR.BIN</code> hold the original DOS boot sector. The monitor restores the interrupt vectors, copies that sector to <code>0000:7C00</code> and jumps there. <a href="https://github.com/tsupplis/pcdos11-hacking/blob/master/monitor.asm#L34-L60">Boot handoff source</a>.</dd>
         </div>
@@ -739,10 +759,6 @@
         <div>
           <dt>A dBASE-style database</dt>
           <dd>Build a desktop database for CP/M-86 with typed fields, indexed records, and an interactive query prompt. Start with a practical example such as a parts inventory that can generate a printable report.</dd>
-        </div>
-        <div>
-          <dt>A text-mode spreadsheet</dt>
-          <dd>Build a keyboard-driven spreadsheet for CP/M-86 with cell formulas, recalculation, and CSV import and export. Use a simple budget sheet to exercise formulas and verify that a saved worksheet reopens correctly.</dd>
         </div>
         <div>
           <dt>A WordStar-style word processor</dt>
