@@ -125,7 +125,7 @@
       <h3>Boot an OS in the PCE emulator</h3>
       <div class="pointers">
         <a href="https://github.com/tsupplis/cpm86-kernel#playing-with-cpm-86">CP/M-86 and CP/M-816 1.1</a>
-        <a href="https://github.com/tsupplis/ccpm86-kernel#build-and-checks">Concurrent CP/M-86 and Concurrent CP/M-816 3.1</a>
+        <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/media/README.md#run-and-verify">Concurrent CP/M-86 and Concurrent CP/M-816 3.1</a>
         <a href="https://github.com/tsupplis/cdos41-kernel#distributions">Concurrent DOS 4.1</a>
         <a href="https://github.com/tsupplis/pcdos11-hacking#emulation">PC-DOS 1.1</a>
         <a href="https://github.com/tsupplis/msdos40-kernel">MS-DOS 4.01N</a>
@@ -404,7 +404,7 @@
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/pli/pli-ref.md">A rare appearance of PL/I in Concurrent CP/M-86</a></dt>
-          <dd>PL/I turns up in an unlikely place among the Concurrent CP/M-86 utilities. Digital Research used it for <code>INITDIR</code>, the command that makes room for directory timestamps. The rebuild still compiles the original PL/I and links it with two RASM-86 support modules. <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/commands/initdir/initdir.pli">Original PL/I source</a> · <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/commands/initdir/Makefile">Build recipe</a>.</dd>
+          <dd>PL/I turns up in an unlikely place among the Concurrent CP/M-86 utilities. Digital Research used it for <code>INITDIR</code>, the command that makes room for directory timestamps. The rebuild still compiles the original PL/I and links it with two RASM-86 support modules. <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/commands/initdir.pli/initdir.pli">Original PL/I source</a> · <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/commands/initdir.pli/Makefile">Build recipe</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/games/advent">Colossal Cave on CP/M-86</a></dt>
@@ -472,7 +472,7 @@
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cdos41-kernel/tree/main/commands/chkcpmfs">Writing a new disk checker in PL/M-86</a></dt>
-          <dd>PL/M was the main language of the CP/M family. Digital Research wrote almost all of CP/M 3 in PL/M and used it extensively in CP/M-86 and Concurrent CP/M-86. We used it again for <code>CHKCPMFS</code>: the same source checks disk allocation on CP/M-86, Concurrent CP/M-86 and Concurrent DOS 4.1. See Intel’s <a class="project-website" href="https://www.bitsavers.org/pdf/intel/ISIS_II/121636-002_PLM86_Users_Guide_Nov81.pdf">PL/M-86 User’s Guide (1981)</a>.</dd>
+          <dd>PL/M was the main language of the CP/M family. Digital Research wrote almost all of CP/M 3 in PL/M and used it extensively in CP/M-86 and Concurrent CP/M-86. We used it again for <code>CHKCPMFS</code>: the same source checks disk allocation on CP/M-86, Concurrent CP/M-86 and Concurrent DOS 4.1. See Intel’s <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/intel/ISIS_II/121636-002_PLM86_Users_Guide_Nov81.pdf">PL/M-86 User’s Guide (1981)</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/devel/vtl2">VTL-2: a Very Tiny Language</a></dt>
@@ -487,11 +487,11 @@
           <dd>Both systems start the same 8086 code at <code>0100h</code>. MULTIOS inspects the 256 bytes the loader left below it to decide whether to print through DOS or BDOS. <a href="https://github.com/tsupplis/cpm86-cmdtools#bin2cmd-usage">bin2cmd</a> wraps the flat binary as a CP/M-86 CMD.</dd>
         </div>
         <div>
-          <dt><a href="https://github.com/tsupplis/cpm86-hacking/blob/main/ripple.c">Drawing a 3D ripple on an XT</a></dt>
-          <dd>To hide the mesh behind each crest, RIPPLE remembers the highest pixel drawn in each of the 640 VGA screen columns. Only points above that skyline are visible in the next strip. <a href="https://github.com/tsupplis/cpm86-hacking/blob/main/images/ripple.png">See the ripple</a>.</dd>
+          <dt><a href="https://github.com/tsupplis/cpm86-hacking/blob/master/ripple.c">Drawing a 3D ripple on an XT</a></dt>
+          <dd>To hide the mesh behind each crest, RIPPLE remembers the highest pixel drawn in each of the 640 VGA screen columns. Only points above that skyline are visible in the next strip. <a href="https://github.com/tsupplis/cpm86-hacking/blob/master/images/ripple.png">See the ripple</a>.</dd>
         </div>
         <div>
-          <dt><a href="https://github.com/tsupplis/cpm86-hacking/blob/main/qdemo.c">IPCs on Concurrent CP/M?</a></dt>
+          <dt><a href="https://github.com/tsupplis/cpm86-hacking/blob/master/qdemo.c">IPCs on Concurrent CP/M?</a></dt>
           <dd>Processes could exchange messages by opening a named BDOS queue. QDEMO plays both ends: it creates a one-slot queue, writes eight bytes, tries a second write while the queue is full, then reads the first message back and checks it. The same demo runs on Concurrent DOS 4.1.</dd>
         </div>
         <div>
@@ -504,7 +504,7 @@
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/pce-286/blob/main/doc/ibmxt-config.md#experimental-µpd9002-cpu">An IBM XT with a µPD9002</a></dt>
-          <dd>NEC shipped this unusual CPU in the <a class="project-website" href="https://support.nec-lavie.jp/support/product/data/spec/cpu/b048-1.html">PC-88VA2</a>. It could execute both V30-compatible x86 code and Z80 instructions. Select <code>model = "upd9002"</code> in pce-286 and the emulated XT can run unmodified Z80 CP/M 2.2 <code>.COM</code> programs across all three systems. Launch them by name on CP/M-816 or Concurrent CP/M-816 in native mode. Use <code>RUN80 NAME.COM</code> in Concurrent CP/M-816 PC-MODE and Concurrent DOS 4.1, where a bare <code>.COM</code> selects DOS.</dd>
+          <dd>NEC shipped this unusual CPU in the PC-88VA2 (NEC product specifications). It could execute both V30-compatible x86 code and Z80 instructions. Select <code>model = "upd9002"</code> in pce-286 and the emulated XT can run unmodified Z80 CP/M 2.2 <code>.COM</code> programs across all three systems. Launch them by name on CP/M-816 or Concurrent CP/M-816 in native mode. Use <code>RUN80 NAME.COM</code> in Concurrent CP/M-816 PC-MODE and Concurrent DOS 4.1, where a bare <code>.COM</code> selects DOS.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/pcdos11-hacking#masm-fix">Repairing MASM and LINK</a></dt>
@@ -563,12 +563,12 @@
     </section>
     <section class="history">
       <h2 id="cpm-816">CP/M-816</h2>
-      <p>Our IBM PC/XT port gets its 8080 support from the V20-MBC contributors’ CP/M-86/80 BIOS. It uses the NEC V20’s hardware 8080 mode to run CP/M-80 applications under CP/M-86. <a href="https://github.com/tsupplis/cpm86-kernel/blob/main/mbc816.a86">V20-MBC BIOS source</a></p>
+      <p>Our IBM PC/XT port gets its 8080 support from the V20-MBC contributors’ CP/M-86/80 BIOS. It uses the NEC V20’s hardware 8080 mode to run CP/M-80 applications under CP/M-86. <a href="https://github.com/tsupplis/cpm86-kernel/blob/main/kernel/mbc816.a86">V20-MBC BIOS source</a></p>
       <p>CompuPro sold systems that ran existing CP/M-80 applications alongside native 16-bit software. The closest historical counterpart to our CCP/M-816 is its Concurrent CP/M 8-16.</p>
       <div class="gallery machines">
         <figure>
           <img src="images/compupro-816.jpg" width="300" alt="Front view of the CompuPro System 8/16 chassis">
-          <figcaption>CompuPro System 8/16<span><a href="https://www.si.edu/object/compupro-system-816-microcomputer:nmah_1325595">National Museum of American History, Smithsonian Institution</a></span></figcaption>
+          <figcaption>CompuPro System 8/16<span>National Museum of American History, Smithsonian Institution</span></figcaption>
         </figure>
         <figure>
           <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/DEC_Rainbow_100.jpg/500px-DEC_Rainbow_100.jpg" width="300" alt="DEC Rainbow 100 at Citilab">
@@ -587,7 +587,7 @@
       <dl>
         <div>
           <dt>CompuPro System 816/A</dt>
-          <dd>Single-user CP/M 8-16 on an Intel 8085 and 8088. The 816/B and 816/C also included multiuser MP/M 8-16. <a href="https://bitsavers.trailing-edge.com/pdf/compupro/compupro_816/920-C429-0816_CompuPro_816_198402.pdf#page=5">System configurations</a> · <a href="https://www.si.edu/object/compupro-system-816-microcomputer%3Anmah_1325595">Smithsonian photograph</a></dd>
+          <dd>Single-user CP/M 8-16 on an Intel 8085 and 8088. The 816/B and 816/C also included multiuser MP/M 8-16. <a href="https://bitsavers.trailing-edge.com/pdf/compupro/compupro_816/920-C429-0816_CompuPro_816_198402.pdf#page=5">System configurations</a> · Smithsonian photograph (NMAH 1325595)</dd>
         </div>
         <div>
           <dt>CompuPro 10 Plus</dt>
@@ -595,7 +595,7 @@
         </div>
         <div>
           <dt>DEC Rainbow 100</dt>
-          <dd>DEC called its system CP/M-86/80. It automatically selected the Z80A or the 8088 for the application. <a href="https://bitsavers.org/pdf/dec/rainbow/Rainbow_Handbook_1984.pdf#page=191">Rainbow Handbook</a></dd>
+          <dd>DEC called its system CP/M-86/80. It automatically selected the Z80A or the 8088 for the application. <a href="https://bitsavers.trailing-edge.com/pdf/dec/rainbow/Rainbow_Handbook_1984.pdf#page=191">Rainbow Handbook</a></dd>
         </div>
         <div>
           <dt><a href="https://vintageapple.org/byte/pdf/198305_Byte_Magazine_Vol_08-05_The_Electronic_Office.pdf#page=97">Octagon Board 8/16</a></dt>
@@ -610,7 +610,7 @@
           <dd>With a Z80 card installed, Fujitsu’s <code>RUN85</code> command let CP/M-86 users launch CP/M-80 programs on the Z80. The card came standard on the FM-16s. <a href="https://haserin09.la.coocan.jp/cpucard.html">FM-11 and FM-16s CPU cards and software (Japanese)</a></dd>
         </div>
       </dl>
-      <p>CompuPro’s Concurrent DOS 8-16 guide describes how its shell invoked SWITCH for an 8-bit program. SWITCH allocated a 64 KiB segment and translated CP/M 2.2 calls into host calls. In the PC shell, users prefixed an 8-bit filename with <code>8</code> so it could be distinguished from a DOS program. CompuPro advertised a 62K application area for its earlier MP/M 8-16. <a href="https://www.hartetechnologies.com/manuals/CompuPro/CDOS_Installation_guide.pdf#page=37">SWITCH and shell conventions</a> · <a href="https://www.worldradiohistory.com/Archive-Byte/80s/Byte-1982-05.pdf#page=135">CompuPro advertisement</a></p>
+      <p>CompuPro’s Concurrent DOS 8-16 guide describes how its shell invoked SWITCH for an 8-bit program. SWITCH allocated a 64 KiB segment and translated CP/M 2.2 calls into host calls. In the PC shell, users prefixed an 8-bit filename with <code>8</code> so it could be distinguished from a DOS program. CompuPro advertised a 62K application area for its earlier MP/M 8-16. <a href="https://www.hartetechnologies.com/manuals/CompuPro/CDOS_Installation_guide.pdf#page=37">SWITCH and shell conventions</a> · CompuPro advertisement, BYTE, May 1982, PDF p. 135 (World Radio History)</p>
       <p>An earlier <code>RUN85</code> design for the 8085/8088 pair parallels our <code>RUN80</code>. The 8085 executes the application and hands BDOS calls to CP/M-86 on the 8088. The design allows a 62 KiB transient program area and describes one host process per 8085 application under MP/M-86. <a href="https://archive.computerhistory.org/resources/access/text/2016/12/102762506-05-01-acc.pdf#page=119">Memory layout</a> · <a href="https://archive.computerhistory.org/resources/access/text/2016/12/102762506-05-01-acc.pdf#page=123">BDOS call path</a> · <a href="https://archive.computerhistory.org/resources/access/text/2016/12/102762506-05-01-acc.pdf#page=127">MP/M-86 process model</a></p>
       <p>All three OS projects provide a 62 KiB transient program area for CP/M 2.2 applications. A NEC V20/V30 can execute 8080 instructions in hardware. On an 8086/8088 or a V20/V30, <code>RUNZ80</code> executes Z80 instructions in software. Both paths use the host’s file and console services.</p>
       <p>Both concurrent OSes manage at system level CALLN/RETI Opcodes, ensuring that multiple 8080 programs can execute without conflicts in a multiprocess environment.</p>
@@ -650,21 +650,21 @@
           <dd>Read Microsoft’s MS-DOS 4.0 manual for system calls, device drivers, memory, and disk structures. The PC DOS 1.10 collection has IBM’s manual and an original disk you can boot in the browser. The CP/M-86 pages include system disks and directory listings for the IBM PC and Eagle Computer releases. <a class="project-website" href="https://www.pcjs.org/documents/books/mspl13/msdos/dosref40/">MS-DOS 4.0 Programmer’s Reference</a> · <a class="project-website" href="https://www.pcjs.org/software/pcx86/sys/dos/ibm/1.10/#documents">IBM PC DOS 1.10 manual and disk</a> · <a class="project-website" href="https://www.pcjs.org/software/pcx86/sys/cpm/1.00/">IBM PC CP/M-86 1.0</a> · <a class="project-website" href="https://www.pcjs.org/software/pcx86/sys/cpm/1.1b/">Eagle CP/M-86 1.1B</a></dd>
         </div>
         <div>
-          <dt><a class="project-website" href="https://www.bitsavers.org/">Bitsavers</a></dt>
+          <dt>Bitsavers</dt>
           <dd>Scans of original manuals cover the 1988 IBM DOS 4.0 release, Concurrent CP/M 3.1 commands and system calls, and Microsoft’s GW-BASIC language reference.
-            <a class="project-website" href="https://bitsavers.org/pdf/ibm/pc/dos/84X1712_DOS_4.0_Reference_Jul88.pdf">IBM DOS 4.0 Reference</a> ·
-            <a class="project-website" href="https://bitsavers.computerhistory.org/pdf/digitalResearch/concurrent_cpm/1034-2003_Concurrent_CPM_3.1_Users_Guide_Jan84.pdf">Concurrent CP/M 3.1 User’s Guide</a> ·
-            <a class="project-website" href="https://bitsavers.org/pdf/digitalResearch/concurrent_cpm/1034-2023_Concurrent_CPM_Programmers_Reference_Guide_Jan84.pdf">Concurrent CP/M Programmer’s Reference Guide</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/ibm/pc/dos/84X1712_DOS_4.0_Reference_Jul88.pdf">IBM DOS 4.0 Reference</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/digitalResearch/concurrent_cpm/1034-2003_Concurrent_CPM_3.1_Users_Guide_Jan84.pdf">Concurrent CP/M 3.1 User’s Guide</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/digitalResearch/concurrent_cpm/1034-2023_Concurrent_CPM_Programmers_Reference_Guide_Jan84.pdf">Concurrent CP/M Programmer’s Reference Guide</a> ·
             <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/microsoft/gw-basic/Microsoft_GW-BASIC_Users_Guide_and_Reference_1989.pdf">GW-BASIC User’s Guide and Reference (1989)</a> ·
-            <a class="project-website" href="https://bitsavers.org/pdf/digitalResearch/cpm-86/CPM-86_Users_Guide_Jul82.pdf">CP/M-86 User’s Guide</a> ·
-            <a class="project-website" href="https://www.bitsavers.org/pdf/digitalResearch/cpm-86/CPM-86_System_Guide_Jun81.pdf">CP/M-86 System Guide</a> ·
-            <a class="project-website" href="https://www.bitsavers.org/pdf/digitalResearch/cpm-86/CPM-86_Programmers_Guide_Jun81.pdf">CP/M-86 Programmer’s Guide</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/digitalResearch/cpm-86/CPM-86_Users_Guide_Jul82.pdf">CP/M-86 User’s Guide</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/digitalResearch/cpm-86/CPM-86_System_Guide_Jun81.pdf">CP/M-86 System Guide</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/digitalResearch/cpm-86/CPM-86_Programmers_Guide_Jun81.pdf">CP/M-86 Programmer’s Guide</a> ·
             <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/compupro/CPM_MPM/CPM_86_Technical_Manual_and_Installation_Mar84.pdf">CompuPro CP/M-86 Technical and Installation Manual</a> ·
-            <a class="project-website" href="https://bitsavers.org/pdf/digitalResearch/gsx/GSX_Handbook_1984.pdf">GSX handbook</a>.
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/digitalResearch/gsx/GSX_Handbook_1984.pdf">GSX handbook</a>.
             The development manuals cover relocatable assembly, linking, Turbo Pascal, and PL/M-86.
-            <a class="project-website" href="https://bitsavers.org/pdf/digitalResearch/concurrent/1065-2043-001_Programmers_Utilities_Guide_For_Concurrent_DOS_86_Expanded_Memory_XM_Nov1986.pdf">RASM-86 and LINK-86 Programmer’s Utilities Guide</a> ·
-            <a class="project-website" href="https://bitsavers.org/pdf/borland/turbo_pascal/Turbo_Pascal_Version_2.0_Reference_1984.pdf">Turbo Pascal 2.0 Reference Manual</a> ·
-            <a class="project-website" href="https://bitsavers.org/pdf/borland/turbo_pascal/Turbo_Pascal_Version_3.0_Reference_Manual_1985.pdf">Turbo Pascal 3.0 Reference Manual</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/digitalResearch/concurrent/1065-2043-001_Programmers_Utilities_Guide_For_Concurrent_DOS_86_Expanded_Memory_XM_Nov1986.pdf">RASM-86 and LINK-86 Programmer’s Utilities Guide</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/borland/turbo_pascal/Turbo_Pascal_Version_2.0_Reference_1984.pdf">Turbo Pascal 2.0 Reference Manual</a> ·
+            <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/borland/turbo_pascal/Turbo_Pascal_Version_3.0_Reference_Manual_1985.pdf">Turbo Pascal 3.0 Reference Manual</a> ·
             <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/intel/ISIS_II/121636-002_PLM86_Users_Guide_Nov81.pdf">Intel PL/M-86 User’s Guide</a> ·
             <a class="project-website" href="https://bitsavers.trailing-edge.com/pdf/digitalResearch/gsx/GSX_Handbook_1984.pdf#page=186">DR FORTRAN-77 graphics example</a>
           </dd>
@@ -676,7 +676,7 @@
             <a class="project-website" href="https://ftpmirror2.infania.net/sites/www.cpm.z80.de/drilib.html">Tim Olmstead Memorial Library</a> ·
             <a class="project-website" href="http://www.cpm.z80.de/randyfiles/DRI/CPM-86_Users_Guide.pdf">CP/M-86 User’s Guide</a> ·
             <a class="project-website" href="http://cpm.z80.de/randyfiles/DRI/CPM-86_System_Guide.pdf">CP/M-86 System Guide</a> ·
-            <a class="project-website" href="https://www.cpm.z80.de/manuals/DRI_C_Programming_86.pdf">DR C Programmer’s Guide</a>
+            <a class="project-website" href="http://www.cpm.z80.de/manuals/DRI_C_Programming_86.pdf">DR C Programmer’s Guide</a>
           </dd>
         </div>
         <div>
