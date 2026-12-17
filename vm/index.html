@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>CP/M-86 on an IBM XT</title>
+<style>
+  body { margin: 0; background: black; color: white; font: 1rem monospace; }
+  canvas { display: block; width: 100%; height: 100vh; object-fit: contain; }
+  output { position: absolute; inset: 45% 0 auto; text-align: center; }
+</style>
+<output>Loading CP/M-86…</output>
+<canvas tabindex="0" aria-label="CP/M-86 console"></canvas>
+<script>
+  const statusLine = document.querySelector('output')
+  const canvas = document.querySelector('canvas')
+  function failed() {
+    statusLine.textContent = 'Unable to start CP/M-86. Reload the page to retry.'
+  }
+  window.addEventListener('error', failed, true)
+  window.addEventListener('unhandledrejection', failed)
+</script>
+<script src="pcejs-ibmpc.umd.js"></script>
+<script>
+  PCEJSIBMPC({
+    canvas,
+    autoloadFiles: ['ibm-xt-1982.rom', 'ibmpc-pcex.rom', 'ibmvga.rom',
+                    'pce-config.cfg', 'cpm86-exp-basic.img'],
+    onAbort: failed,
+    onRuntimeInitialized() {
+      statusLine.textContent = ''
+      canvas.focus()
+    },
+    print: console.log,
+    printErr: console.warn
+  })
+</script>
+</html>

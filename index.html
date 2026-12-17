@@ -38,6 +38,20 @@
     header h1, header p { grid-column: 1; }
     .boot-prompt { grid-column: 2; grid-row: 1 / 4; align-self: center; display: block;
       width: 100%; height: auto; mix-blend-mode: screen; filter: brightness(1.18); }
+    #cpm-live { text-align: center; }
+    #cpm-live h2 { text-align: left; }
+    #cpm-live iframe { display: block; width: min(100%, 720px); aspect-ratio: 720 / 400;
+      margin: auto; border: 0; background: black; }
+    #cpm-live iframe:focus { outline: 1px solid #777; }
+    #cpm-live button { color: white; background: #121212; cursor: pointer;
+      font: inherit; padding: .6rem 1rem; border: 1px solid #666; border-radius: 2rem; }
+    #cpm-live button:hover, #cpm-live button:focus-visible { background: white; color: black; }
+    #cpm-live small { display: block; margin-top: .9rem; color: var(--secondary); }
+    .live-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: 1.5rem; margin: 1.8rem auto 0; text-align: left; line-height: 1.5; }
+    .live-examples h3 { margin: 0; }
+    .live-examples p { margin: .5rem 0 0; color: var(--secondary); }
+    .live-examples pre { margin: .75rem 0 0; font-size: 1rem; }
     h1 { margin: 0; font-size: clamp(2.5rem, 5.2vw, 4.4rem); font-weight: 620;
       line-height: .98; letter-spacing: -.05em; }
     h1 span { display: block; }
@@ -153,6 +167,52 @@
         <li><strong>Mid-1980s</strong> Concurrent CP/M and Concurrent DOS let one PC run several programs at once.</li>
         <li><strong>1988</strong> MS-DOS 4.0 brings a menu-driven DOS Shell to the command-line world.</li>
       </ul>
+    </section>
+    <section id="cpm-live" aria-labelledby="live-title" hidden>
+      <h2 id="live-title">CP/M-86 live</h2>
+      <button id="boot">Start CP/M-86</button>
+      <small>Powered by James Friend’s <a href="https://github.com/jsdf/pce">PCE.js</a>,
+        a browser port of Hampa Hug’s PCE.</small>
+      <div class="live-examples">
+        <div>
+          <h3>Assemble HELLO.A86</h3>
+          <p>At <code>A&gt;</code>, open the source in DREDIX.</p>
+          <pre>DREDIX HELLO.A86</pre>
+          <p>Find the greeting near the end. Press <kbd>Alt-X</kbd> to quit the editor.
+            Back at <code>A&gt;</code>, assemble the source, build <code>HELLO.CMD</code> and run it.</p>
+          <pre>ASM86 HELLO
+GENCMD HELLO
+HELLO</pre>
+          <p>You’ll see <code>Hello, world!</code> and the <code>A&gt;</code> prompt.</p>
+        </div>
+        <div>
+          <h3>Run HELLO.BAS in Microsoft BASIC</h3>
+          <p>At <code>A&gt;</code>, ask BASIC to run the same greeting from a one-line program.</p>
+          <pre>MBASIC86 HELLO</pre>
+          <p>After <code>Hello, world!</code>, BASIC prints <code>Ok</code>. Type <code>LIST</code> to see
+            the program or <code>SYSTEM</code> to return to CP/M.</p>
+        </div>
+        <div>
+          <h3>Balance a budget in Sheet</h3>
+          <p>At <code>A&gt;</code>, open a budget for food, travel and supplies.</p>
+          <pre>SHEET BUDGET.SLK</pre>
+          <p>Use the arrow keys to select <code>B2</code>, the food expense. Type <code>40</code>
+            and press Enter. The total in <code>B5</code> drops from 80 to 75.</p>
+          <p>Type <code>/QUIT!</code> and press Enter to discard the edit and return to CP/M.</p>
+        </div>
+      </div>
+      <script>
+        const boot = document.getElementById('boot')
+        boot.onclick = () => {
+          const machine = document.createElement('iframe')
+          machine.title = 'CP/M-86 console'
+          machine.src = 'vm/index.html'
+          boot.replaceWith(machine)
+          machine.scrollIntoView({ block: 'center' })
+          machine.focus()
+        }
+        document.getElementById('cpm-live').hidden = false
+      </script>
     </section>
     <section>
       <h2>OS screenshots</h2>
@@ -588,7 +648,7 @@
           <figcaption>CompuPro System 8/16<span>National Museum of American History, Smithsonian Institution</span></figcaption>
         </figure>
         <figure>
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/DEC_Rainbow_100.jpg/500px-DEC_Rainbow_100.jpg" width="300" alt="DEC Rainbow 100 at Citilab">
+          <img src="images/dec-rainbow-100.jpg" width="300" alt="DEC Rainbow 100 at Citilab">
           <figcaption>DEC Rainbow 100<span><a href="https://commons.wikimedia.org/wiki/File:DEC_Rainbow_100.jpg">David Alcubierre, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span></figcaption>
         </figure>
         <figure>
