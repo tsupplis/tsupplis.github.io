@@ -49,7 +49,7 @@
       background: #121212; text-decoration: none; }
     .pointers a:hover { color: #111; background: #fff; }
     .timeline, .gallery { display: grid; gap: 1rem; }
-    .timeline { grid-template-columns: repeat(4, 1fr); padding: 0; margin: 0; list-style: none; }
+    .timeline { grid-template-columns: repeat(5, 1fr); padding: 0; margin: 0; list-style: none; }
     .timeline li { position: relative; padding-top: 1.2rem; border-top: 1px solid #777;
       color: var(--secondary); line-height: 1.5; }
     .timeline li::before { content: ""; position: absolute; top: -.28rem; left: 0;
@@ -148,6 +148,7 @@
       <h2>Timeline of OSes</h2>
       <ul class="timeline">
         <li><strong>1970s</strong> CP/M gives 8080 programs a common way to work with files and disks.</li>
+        <li><strong>1981</strong> MP/M-80 II 2.0 lets several users share one 8-bit computer from separate terminals.</li>
         <li><strong>Early 1980s</strong> CP/M-86 and PC DOS bring two different command prompts to the IBM PC.</li>
         <li><strong>Mid-1980s</strong> Concurrent CP/M and Concurrent DOS let one PC run several programs at once.</li>
         <li><strong>1988</strong> MS-DOS 4.0 brings a menu-driven DOS Shell to the command-line world.</li>
@@ -269,6 +270,10 @@
           <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/ccpm86-kernel">Concurrent CP/M-86 and Concurrent CP/M-816 3.1</a></li>
           <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/cdos41-kernel">Concurrent DOS 4.1</a></li>
         </ol>
+        <ol class="os-lineage" role="list" aria-label="MP/M lineage">
+          <li><a href="https://github.com/tsupplis/cpm80-kernel">CP/M-80 2.2</a></li>
+          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/mpm80-kernel">MP/M-80 II 2.0</a></li>
+        </ol>
         <ol class="os-lineage" role="list" aria-label="DOS lineage">
           <li><a href="https://github.com/tsupplis/pcdos11-hacking">PC-DOS 1.1</a></li>
           <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/msdos40-kernel">MS-DOS 4.01</a></li>
@@ -282,6 +287,10 @@
         <div>
           <dt><a href="https://github.com/tsupplis/cpm80-kernel">cpm80-kernel</a></dt>
           <dd>This companion to CP/M-86 1.1 boots standalone CP/M-80 2.2 on IBM PC compatibles with a NEC V20 or V30. It supports floppies and existing CP/M-86 hard-disk volumes. An optional boot selector lets you dual-boot with your own CP/M-86 1.1 kernel.</dd>
+        </div>
+        <div>
+          <dt><a href="https://github.com/tsupplis/mpm80-kernel">mpm80-kernel</a></dt>
+          <dd>MP/M-80 II 2.0 boots on an IBM PC or XT in the 8080 mode of a NEC V20 or V30. This port currently supports one console and one unbanked user segment. The kernel and all 28 commands build from source.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/ccpm86-kernel">ccpm86-kernel</a></dt>
