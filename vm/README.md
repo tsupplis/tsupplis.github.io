@@ -15,7 +15,7 @@ The 8088 runs CP/M-86 EXP with 256 KiB, VGA and one floppy drive.
   These are separate from the emulator license. Redistribution rights have
   not been verified.
 - The 320 KiB cpm86-exp-basic.img is based on cpm86-exp-320.img with
-  MBASIC86.CMD from cpm86-320-dev.img. To fit Sheet and leave 10 KiB free
+  MBASIC86.CMD from cpm86-320-dev.img. To fit Sheet and CLS and leave 8 KiB free
   for assembly, the demo omits DSKMAINT.CMD, MFORM.CMD, CONFIG.CMD,
   SETUP.CMD, DDT86.CMD, GENDEF.CMD, PRINT.CMD, ED.CMD, LSN.EDX, TOD.CMD
   and FUNCTION.CMD. HELP.CMD, HELP.HLP and DREDIX's HELP.EDX are retained.
@@ -23,7 +23,12 @@ The 8088 runs CP/M-86 EXP with 256 KiB, VGA and one floppy drive.
   then convert back to physical track order. The original disks and
   the accompanying LICENSE.md and LICENSE-bis.md come from
   [cpm86-kernel v4.3.7b](https://github.com/tsupplis/cpm86-kernel/releases/tag/v4.3.7b).
+  CPM.SYS was updated from kernel/cpmexp.sys at
+  [8d7bb65](https://github.com/tsupplis/cpm86-kernel/commit/8d7bb65cdb8340312e8893b30d2e34fec569bdc5)
+  to restore the current drive after a failed drive selection.
   HELLO.A86 and HELLO.BAS are local examples.
+- CLS.CMD comes from cpm86-bin.zip in
+  [cpm86-hacking v2.9.1](https://github.com/tsupplis/cpm86-hacking/releases/tag/v2.9.1).
 - SHEET.CMD, SHEDIT.OVR, SHSYLK.OVR, SHUTIL.OVR and BUDGET.SLK come from
   prod.zip in [cpm86-ports v2.6.1](https://github.com/tsupplis/cpm86-ports/releases/tag/v2.6.1).
   Keep all three overlays with the matching executable.
@@ -31,6 +36,8 @@ The 8088 runs CP/M-86 EXP with 256 KiB, VGA and one floppy drive.
 ## Smoke test
 
 Click Start CP/M-86. Check for 256 KB, one floppy drive and the A> prompt.
+Run DIR, C: and DIR. Expect C:? and identical directory listings on A.
+Run CLS and check that the boot messages clear and the prompt returns.
 Open DREDIX HELLO.A86, check the greeting and press Alt-X to quit.
 Run ASM86 HELLO, GENCMD HELLO and HELLO. Expect zero assembler errors,
 Hello, world! and a return to A>. Run MBASIC86 HELLO and check for the same
