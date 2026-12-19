@@ -37,14 +37,27 @@ function connectKeyboard(editor, canvas) {
   }
   for (const type of ['keydown', 'keypress', 'keyup']) editor.addEventListener(type, handleKey)
 
+  // The XT loses keys if several edits arrive together. Send the first one
+  // immediately and limit bursts to 20 characters per second.
+  let pending = ''
+  function sendNext() {
+    if (!pending) return
+    typeCharacter(pending[0])
+    setTimeout(() => {
+      pending = pending.slice(1)
+      sendNext()
+    }, 50)
+  }
+
   // One invisible character lets Backspace produce an edit even after a reset.
   const marker = '\u200b'
   editor.value = marker
   editor.addEventListener('click', () => editor.setSelectionRange(1, 1))
   editor.addEventListener('input', event => {
     if (event.isComposing) return
-    if (event.inputType === 'deleteContentBackward') typeCharacter('\b')
-    else for (const char of editor.value.replace(marker, '')) typeCharacter(char)
+    const idle = !pending
+    pending += event.inputType === 'deleteContentBackward' ? '\b' : editor.value.replace(marker, '')
     editor.value = marker
+    if (idle) sendNext()
   })
 }

@@ -36,6 +36,10 @@ The 8088 runs CP/M-86 EXP with 256 KiB, VGA and one floppy drive.
 ## Smoke test
 
 Click Start CP/M-86. Check for 256 KB, one floppy drive and the A> prompt.
+On a touchscreen without a hardware keyboard, tap the running console to open
+the system keyboard. Type DIX, press Backspace, type R and press Return. Check
+that DIR runs once. Dismiss the keyboard and tap the console to resume typing.
+On desktop, verify the physical keyboard works immediately after boot.
 Run DIR, C: and DIR. Expect C:? and identical directory listings on A.
 Run CLS and check that the boot messages clear and the prompt returns.
 Open DREDIX HELLO.A86, check the greeting and press Alt-X to quit.
