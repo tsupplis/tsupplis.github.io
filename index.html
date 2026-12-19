@@ -9,17 +9,21 @@
     :root {
       color-scheme: dark;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #fff;
-      background: #050505;
-      --line: #393939;
-      --secondary: #c7c7c7;
+      --amber: #ffba57;
+      --line: #333432;
+      --secondary: #b7b8b6;
+      --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+      color: #f5f4ef;
+      background: #0c0d0e;
+      scroll-padding-top: 5rem;
     }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { max-width: 82rem; margin: auto; padding: 0 clamp(1rem, 5vw, 4rem) 5rem; }
     a { color: inherit; text-underline-offset: .22em; }
     a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    a:hover, a:focus-visible { color: var(--amber); }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
     a[href^="https://github.com/"] { --repo-mark: url("images/github-mark.svg"); }
     a[href^="https://gitlab.com/"] { --repo-mark: url("images/gitlab-mark.svg"); }
     a.project-website { --repo-mark: url("images/globe.svg"); }
@@ -33,43 +37,9 @@
       background-color: currentColor;
       mask: var(--repo-mark) center / contain no-repeat;
     }
-    header { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-      column-gap: clamp(1.5rem, 3vw, 3rem); padding: clamp(2rem, 5vw, 4rem) 0; }
-    header h1, header p { grid-column: 1; }
-    .boot-prompt { grid-column: 2; grid-row: 1 / 4; align-self: center; display: block;
-      width: 100%; height: auto; mix-blend-mode: screen; filter: brightness(1.18); }
-    #cpm-live { text-align: center; }
-    #cpm-live h2 { text-align: left; }
-    #cpm-live iframe { display: block; width: min(100%, 720px); aspect-ratio: 720 / 400;
-      margin: auto; border: 0; background: black; }
-    #cpm-live iframe:focus { outline: 1px solid #777; }
-    #cpm-live button { color: white; background: #121212; cursor: pointer;
-      font: inherit; padding: .6rem 1rem; border: 1px solid #666; border-radius: 2rem; }
-    #cpm-live button:hover, #cpm-live button:focus-visible { background: white; color: black; }
-    #cpm-live small { display: block; margin-top: .9rem; color: var(--secondary); }
-    .live-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-      gap: 1.5rem; margin: 1.8rem auto 0; text-align: left; line-height: 1.5; }
-    .live-examples h3 { margin: 0; }
-    .live-examples p { margin: .5rem 0 0; color: var(--secondary); }
-    .live-examples pre { margin: .75rem 0 0; font-size: 1rem; }
-    h1 { margin: 0; font-size: clamp(2.5rem, 5.2vw, 4.4rem); font-weight: 620;
-      line-height: .98; letter-spacing: -.05em; }
+    section { border-top: 1px solid var(--line); }
     h1 span { display: block; }
-    header p { max-width: 27rem; margin: 1.5rem 0 0; font-size: 1.15rem; line-height: 1.5; }
-    nav, section { border-top: 1px solid var(--line); padding: 1.8rem 0 2.5rem; }
-    h2 { margin: 0 0 1.2rem; font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -.045em; }
-    .pointers { display: flex; flex-wrap: wrap; gap: .65rem; }
-    .pointers a { padding: .7rem 1.1rem; border-radius: 2rem; border: 1px solid #666;
-      background: #121212; text-decoration: none; }
-    .pointers a:hover { color: #111; background: #fff; }
-    .timeline, .gallery { display: grid; gap: 1rem; }
-    .timeline { grid-template-columns: repeat(5, 1fr); padding: 0; margin: 0; list-style: none; }
-    .timeline li { position: relative; padding-top: 1.2rem; border-top: 1px solid #777;
-      color: var(--secondary); line-height: 1.5; }
-    .timeline li::before { content: ""; position: absolute; top: -.28rem; left: 0;
-      width: .5rem; height: .5rem; background: white; border-radius: 50%; }
-    .timeline strong { display: block; font-size: 1.35rem; letter-spacing: -.04em; color: white; }
-    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gallery figure { margin: 0; }
     .gallery a { display: block; }
     figcaption { font-weight: 600; }
@@ -77,18 +47,61 @@
     .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain;
       border: 1px solid var(--line); background: #101010; margin-bottom: .75rem; }
     h3 { font-size: 1.25rem; letter-spacing: -.03em; margin: 2.5rem 0 .6rem; }
-    .os-lineages { display: grid; gap: .55rem; margin: .8rem 0 1.2rem; }
-    .os-lineage, .os-lineage li { display: flex; align-items: center; gap: .6rem; }
-    .os-lineage { margin: 0; padding: 0; list-style: none; }
-    .os-lineage a { padding: .35rem .6rem; border: 1px solid var(--line); border-radius: .35rem;
-      background: #101010; font-size: .875rem; line-height: 1.35; text-decoration: none; }
-    .os-lineage a:hover { text-decoration: underline; }
-    .os-lineage span { color: var(--secondary); }
+    .os-lineages { --branch: #cb944d; --stem: clamp(1.6rem, 3.3vw, 2.8rem);
+      display: grid; gap: 1.2rem; margin: 1.4rem 0 2rem; }
+    .family, .family ul { margin: 0; padding: 0; list-style: none; }
+    .family li { display: flex; align-items: center; position: relative; }
+    .family a { position: relative; padding: .6rem .8rem; border: 1px solid #494947;
+      border-radius: .3rem; background: #161718; line-height: 1.35; text-decoration: none;
+      text-align: center; text-wrap: balance; }
+    .family a:hover { border-color: var(--amber); text-decoration: underline; }
+    .family ul { position: relative; margin-left: var(--stem); display: grid; gap: .75rem; }
+    .family ul a::after, .family ul::before, .family ul li::before {
+      content: ""; position: absolute; top: 50%; pointer-events: none; }
+    .family ul::before { left: calc(-1 * var(--stem)); width: calc(var(--stem) / 2 + 1px);
+      border-top: 1px solid var(--branch); }
+    .family ul li::before { left: calc(var(--stem) / -2); width: calc(var(--stem) / 2);
+      border-top: 1px solid var(--branch); }
+    .family ul li:not(:only-child)::before { height: calc(50% + .4rem); border-left: 1px solid var(--branch); }
+    .family ul li:last-child:not(:only-child)::before { top: auto; bottom: calc(50% - 1px);
+      border-top: none; border-bottom: 1px solid var(--branch); }
+    .family ul a::after { left: -.63rem; width: .38rem; height: .38rem;
+      border-top: 1px solid var(--branch); border-right: 1px solid var(--branch);
+      transform: translateY(-45%) rotate(45deg); }
+    .family > li > a { flex: 0 0 9.5rem; }
+    .family > li > ul > li > a { flex: 0 0 14.5rem; }
+    .family > li > ul > li > ul > li > a { max-width: 17rem; }
+    .family > li > ul > li > ul > li > ul { min-width: 10rem; }
+    @media (max-width: 64rem) {
+      .family > li > a { flex-basis: 8.5rem; }
+      .family > li > ul > li > a { flex-basis: 9.5rem; }
+      .family > li > ul > li > ul > li > ul { min-width: 8rem; }
+      .family a { padding: .5rem; }
+    }
+    @media (min-width: 44.001rem) and (max-width: 54rem) {
+      .family > li > a { flex-basis: 7.1rem; }
+      .family > li > ul > li > ul > li > ul { min-width: 7rem; }
+      .os-lineages .family a[href]::before { display: none; }
+    }
+    @media (max-width: 44rem) {
+      .family li { display: block; }
+      .family a { display: inline-block; text-align: left; }
+      .family ul { display: block; margin-left: 1.65rem; }
+      .family ul li { padding-top: .75rem; }
+      .family ul::before { display: none; }
+      .family ul li::before, .family ul li:not(:only-child)::before, .family ul li:last-child:not(:only-child)::before {
+        top: 0; bottom: auto; left: -.98rem; width: .98rem; height: 2rem;
+        border: 0; border-left: 1px solid var(--branch); border-bottom: 1px solid var(--branch); }
+      .family ul li:not(:last-child)::after { content: ""; position: absolute; left: -.98rem;
+        top: 2rem; bottom: 0; border-left: 1px solid var(--branch); }
+      .family ul a::after { top: 1.16rem; }
+    }
     dl { margin: 0; border-top: 1px solid #777; }
     dl div { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 1rem;
-      padding: .8rem 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+      padding: 1.1rem 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
     dt { font-weight: 600; }
-    dd { margin: 0; color: var(--secondary); }
+    dt a { text-decoration-color: #676765; }
+    dd { margin: 0; max-width: 76ch; color: var(--secondary); line-height: 1.6; }
     .dos-layouts { margin: .6rem 0; border-collapse: collapse; font-size: .9rem; }
     .dos-layouts th, .dos-layouts td { padding: .25rem .7rem .25rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     .machines { margin-top: 1.5rem; }
@@ -108,57 +121,212 @@
       transform: translate(-6.573%, -6.738%); }
     .history h3 { margin-top: 1.5rem; }
     .history p { line-height: 1.55; }
-    @media (max-width: 55rem) {
-      header { display: block; padding: 2rem 0; }
-      .boot-prompt { margin-top: 1.5rem; }
-    }
     @media (max-width: 46rem) {
       .runtime-examples { grid-template-columns: 1fr; }
-      .timeline { grid-template-columns: 1fr 1fr; row-gap: 1.8rem; }
       .gallery { grid-template-columns: 1fr; gap: 1.6rem; }
       dl div { grid-template-columns: 1fr; gap: .2rem; }
     }
-    @media (max-width: 38rem) {
-      .os-lineage:first-child, .os-lineage:first-child li { flex-direction: column; }
-      .os-lineage:first-child span { transform: rotate(90deg); }
-      .os-lineage:first-child a { text-align: center; }
+
+    header h1, header p { grid-column: 1; }
+    header { display: grid; grid-template-columns: 1fr 1.03fr; gap: 0 6%; align-content: center;
+      padding: clamp(2.5rem,4.6vw,4rem) 0; grid-template-rows: auto auto auto; }
+    h1 { margin: 0; font-size: clamp(2.5rem, 5.85vw,4.85rem); line-height: .985; font-weight: 680;
+      letter-spacing: -.052em; align-self: end; }
+    h1::after { content: ""; display: inline-block; width: .44em; height: .72em;
+      background: var(--amber); margin-left: .13em; }
+    header p { font-size: clamp(1rem,1.48vw,1.23rem); max-width: 31rem; margin: 1.45rem 0 0;
+      line-height: 1.48; letter-spacing: -.01em; }
+    header p:first-of-type { text-wrap: balance; }
+    header p + p { font-size: 1rem; line-height: 1.6; margin-top: 1rem; color: var(--secondary); }
+    .terminal { margin: 0; grid-column: 2; grid-row: 1/4; align-self: center;
+      background: #030303; border: 1px solid #40403e; border-radius: .4rem; overflow: hidden; }
+    .terminal img { display: block; width: 100%; height: auto; padding: 2.5%;
+      mix-blend-mode: screen; filter: brightness(1.18); }
+    .terminal figcaption { display: flex; align-items: center; gap: .75rem; background: #161718;
+      padding: .8rem 1.1rem; font: 500 .81rem var(--mono); letter-spacing: .04em;
+      border-top: 1px solid var(--line); }
+    .terminal svg { color: var(--amber); }
+    .terminal span { margin-left: auto; }
+
+    .contents button { display: none; }
+    .contents .extra { display: contents; }
+    .contents { position: sticky; top: 0; z-index: 3; background: #0c0d0e; display: flex; align-items: center;
+      justify-content: space-between; gap: 1.3rem; border-block: 1px solid #474745;
+      overflow-x: auto; scrollbar-width: thin; scrollbar-color: #444 #111; }
+    .contents a { white-space: nowrap; padding: 1.15rem 0; font-size: .95rem; font-weight: 520;
+      text-decoration: none; outline-offset: -2px; }
+    .contents .prompt { color: var(--amber); font: bold 1.2rem var(--mono); }
+    .contents .try::before { content: ''; display: inline-block; width: .47rem; height: .47rem;
+      margin: 0 .45rem .14rem 0; background: var(--amber); border-radius: 50%; }
+    .contents a:hover { text-decoration: underline; }
+    nav.quick, section { padding: 2.5rem 0 2.9rem; }
+    h2 { font-size: clamp(1.7rem,2.7vw,2.15rem); letter-spacing: -.037em; margin: 0 0 1.6rem; }
+    .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6%; }
+    .quick h2 { grid-column: 1/-1; }
+    .quick h3 { margin: 0 0 .65rem; }
+    .pointers a { display: flex; align-items: center; gap: .78rem; padding: .55rem 0;
+      border-bottom: 1px solid #282929; line-height: 1.4; text-decoration: none; }
+    .pointers a:last-child { border-bottom: 0; }
+    .quick .pointers a::before { margin: 0; color: #a7a7a5; flex-shrink: 0; }
+    .pointers a::after { content: '↗'; margin-left: auto; color: #979792; }
+    .pointers a:hover::after { color: inherit; }
+
+    .timeline { display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 0; margin: 2.3rem 0 0; list-style: none; }
+    .timeline li { position: relative; padding: 1.35rem 1.4rem 0 0;
+      color: var(--secondary); line-height: 1.5; font-size: .97rem; }
+    .timeline li:not(:last-child)::after { content: ''; position: absolute; top: 0; left: 0;
+      height: 1px; width: 100%; background: #79603b; }
+    .timeline li::before { content: ""; position: absolute; left: 0; border-radius: 50%;
+      top: -.35rem; background: var(--amber); height: .72rem; width: .72rem;
+      z-index: 1; box-shadow: 0 0 0 5px #0c0d0e; }
+    .timeline strong { display: block; color: var(--amber); font: 600 clamp(1.1rem,1.9vw,1.55rem) var(--mono);
+      letter-spacing: -.055em; margin-bottom: .7rem; }
+
+    #cpm-live { text-align: center; }
+    #cpm-live h2 { text-align: left; }
+    #cpm-live iframe { display: block; width: min(100%, 720px); aspect-ratio: 720 / 400;
+      margin: auto; border: 0; background: black; }
+    #cpm-live iframe:focus { outline: 1px solid #777; }
+    #cpm-live button { cursor: pointer; font: inherit; background: var(--amber); color: #171109; border: 0; border-radius: .28rem;
+      font-weight: 660; padding: .92rem 1.55rem; font-size: 1.06rem; }
+    #cpm-live button::before { display: inline-block; content: ''; margin-right: .75rem; border: .39rem solid transparent;
+      border-left: .62rem solid currentColor; border-right: 0; }
+    #cpm-live button:hover, #cpm-live button:focus-visible { background: white; color: black; }
+    #cpm-live small { display: block; margin-top: .9rem; color: var(--secondary); font-size: .85rem; }
+    .live-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.2rem; margin: 2.3rem auto 0; text-align: left; line-height: 1.5; }
+    .live-examples p { margin: .5rem 0 0; color: var(--secondary); }
+    .live-examples > div { padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .live-examples h3 { margin: 0; font-size: 1.13rem; }
+    .live-examples pre { padding: .65rem .85rem; color: var(--amber); background: #171715;
+      font: .9rem/1.6 var(--mono); margin: .85rem 0; border-left: 2px solid #927045; }
+
+    #screenshots h2 { display: flex; justify-content: space-between; align-items: center; }
+    .count { color: var(--secondary); font: .85rem var(--mono); letter-spacing: 0; }
+    #screenshots .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem 1.5rem; }
+    #screenshots img { border-radius: .2rem; background: #060606; }
+    #screenshots a:hover img { border-color: var(--amber); cursor: zoom-in; }
+    #screenshots figcaption { line-height: 1.5; }
+    #screenshots figcaption span { display: block; font-size: .9rem; }
+    dialog { color: inherit; background: #111213; border: 1px solid var(--line);
+      padding: 1rem; max-width: 95vw; border-radius: .3rem; }
+    dialog::backdrop { background: #000e; }
+    dialog img { display: block; margin: auto; max-width: min(100%, 86vw); max-height: 72vh; }
+    dialog footer { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+    dialog output { margin-right: auto; font-size: .9rem; color: var(--secondary); }
+    dialog button { cursor: pointer; border: 1px solid #555; background: transparent;
+      font: inherit; color: inherit; min-height: 44px; padding: .45rem .85rem; border-radius: .25rem; }
+    dialog button:hover { color: var(--amber); border-color: currentColor; }
+
+    @media (max-width: 65rem) {
+      .contents { gap: 1.5rem; }
+      #screenshots .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .live-examples { gap: 1rem; }
+    }
+    @media (max-width: 55rem) {
+      header { grid-template-columns: 1fr; padding: 2rem 0; }
+      .terminal { grid-column: 1; grid-row: auto; width: 100%; max-width: 34rem; margin: 1.7rem auto 0; }
+      h1 { font-size: clamp(2rem,11.3vw,4rem); }
+      header p { max-width: none; font-size: 1.1rem; }
+      .timeline { grid-template-columns: 1fr; margin-top: 1rem; }
+      .timeline li { padding: 0 0 1.6rem 1.8rem; margin-left: .45rem; }
+      .timeline li:last-child { padding-bottom: 0; }
+      .timeline li::before { top: .36rem; left: -.33rem; }
+      .timeline li:not(:last-child)::after { top: .7rem; left: 0; width: 1px; height: 100%; }
+      .timeline strong { font-size: 1.25rem; margin-bottom: .4rem; }
+      .live-examples { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    @media (max-width: 42rem) {
+      .quick, #screenshots .gallery { grid-template-columns: 1fr; }
+      .quick > div + div { margin-top: 1.5rem; }
+      .contents a { font-size: .9rem; }
+      .terminal figcaption { padding: .6rem .8rem; font-size: .76rem; }
+      nav.quick, section { padding: 2rem 0; }
+      dialog output { flex-basis: 100%; }
+    }
+    @media (min-width: 55.001rem) {
+      .live-examples > div > p:first-of-type { min-height: 3em; }
+    }
+    @media (min-width: 55.001rem) and (max-width: 70rem) {
+      .live-examples h3 { min-height: 3em; text-wrap: balance; }
+    }
+    @media (max-width: 64rem) {
+      .contents { flex-wrap: wrap; column-gap: .7rem; row-gap: 0; overflow: visible; }
+      .contents button:where(:not([hidden])) { display: block; border: 0; background: transparent; padding: 1rem 0;
+        color: var(--amber); font: inherit; font-size: .9rem; cursor: pointer; }
+      .contents button::after { content: ' +'; }
+      .contents button[aria-expanded=true]::after { content: ' −'; }
+      .contents [aria-expanded=false]:not([hidden]) ~ .extra { display: none; }
+      .contents [aria-expanded=true] ~ .extra { display: grid; grid-template-columns: 1fr 1fr;
+        position: absolute; top: 100%; left: 0; right: 0; padding: .5rem 1rem;
+        background: #171818; border: 1px solid #444; }
+      .extra a { padding: .88rem .35rem; }
+    }
+
+    @media (max-width: 25rem) {
+      .contents { column-gap: .25rem; }
+      .contents a, .contents button { font-size: .82rem; }
+      .contents .prompt { font-size: 1rem; }
+    }
+    @media (max-width: 22rem) {
+      .contents a, .contents button { font-size: .74rem; }
+      .contents .try::before { display: none; }
     }
   </style>
 </head>
 <body>
-  <main>
+  <main id="top">
     <header>
       <h1><span>Preserving</span> <span>Microcomputer</span> OSes</h1>
       <p>A small tribute to Microsoft, Digital Research, IBM, and everyone else who helped shape the early microcomputer era.</p>
       <p>Microsoft released the source code for early versions of MS-DOS and for GW-BASIC. CP/M source code is available too. Part of the fun is keeping these systems true to their roots while making them easier to build and modify. Y2K fixes and support for newer hardware and emulators help keep them running today.</p>
-      <img class="boot-prompt" src="images/cpm86-boot-prompt.png" width="1360" height="1048"
-           alt="CP/M-86 1.1 boots on an IBM PC XT, lists 640 KB of memory, and returns to the D&gt; prompt after reading the BIOS clock.">
+      <figure class="terminal">
+        <img src="images/cpm86-boot-prompt.png" width="1360" height="1048"
+             alt="CP/M-86 1.1 boots on an IBM PC XT, lists 640 KB of memory, and returns to the D&gt; prompt after reading the BIOS clock.">
+        <figcaption>
+          <svg width="23" height="20" aria-hidden="true" viewBox="0 0 23 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 1h16v12H3zM6 4h10v6H6zM9 13v2m5-2v2M1 15h20v4H1zM14 17h4"/></svg>
+          IBM PC XT <span>CP/M-86 1.1</span>
+        </figcaption>
+      </figure>
     </header>
-    <nav aria-labelledby="pointers">
-      <h2 id="pointers">Quick Pointers</h2>
-      <h3>Boot an OS in the PCE emulator</h3>
-      <div class="pointers">
-        <a href="https://github.com/tsupplis/cpm86-kernel#playing-with-cpm-86">CP/M-86 and CP/M-816 1.1</a>
-        <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/media/README.md#run-and-verify">Concurrent CP/M-86 and Concurrent CP/M-816 3.1</a>
-        <a href="https://github.com/tsupplis/cdos41-kernel#distributions">Concurrent DOS 4.1</a>
-        <a href="https://github.com/tsupplis/pcdos11-hacking#emulation">PC-DOS 1.1</a>
-        <a href="https://github.com/tsupplis/msdos40-kernel">MS-DOS 4.01N</a>
-      </div>
-      <h3>Write software</h3>
-      <div class="pointers">
-        <a href="https://github.com/tsupplis/cpm86-crossdev#using-the-tools">Cross-development tools</a>
-        <a href="https://github.com/tsupplis/cpm86-hacking">Examples and libraries for CP/M-86</a>
-        <a href="https://github.com/tsupplis/cpm86-msbasic">BASIC for CP/M-86 and DOS</a>
-      </div>
-      <h3>Miscellaneous Themes</h3>
-      <div class="pointers">
-        <a href="#hacks-and-patches">Hacks and Patches and Fun</a>
+    <nav class="contents" aria-label="On this page">
+      <a href="#top" aria-label="Back to top" class="prompt">A&gt;</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#cpm-live" class="try" hidden>CP/M-86 live</a>
+      <a href="#screenshots">Screenshots</a>
+      <button type="button" aria-controls="extra" aria-expanded="false" hidden>More</button>
+      <div id="extra" class="extra">
+        <a href="#emulators">Emulators</a>
+        <a href="#projects">Projects</a>
+        <a href="#hacks-and-patches">Hacks</a>
         <a href="#cpm-816">CP/M-816</a>
         <a href="#references">References</a>
         <a href="#future-ideas">Future ideas</a>
       </div>
     </nav>
-    <section>
+    <nav class="quick" aria-labelledby="pointers">
+      <h2 id="pointers">Quick Pointers</h2>
+      <div>
+        <h3>Boot an OS in the PCE emulator</h3>
+        <div class="pointers">
+          <a href="https://github.com/tsupplis/cpm86-kernel#playing-with-cpm-86">CP/M-86 and CP/M-816 1.1</a>
+          <a href="https://github.com/tsupplis/ccpm86-kernel/blob/main/media/README.md#run-and-verify">Concurrent CP/M-86 and Concurrent CP/M-816 3.1</a>
+          <a href="https://github.com/tsupplis/cdos41-kernel#distributions">Concurrent DOS 4.1</a>
+          <a href="https://github.com/tsupplis/pcdos11-hacking#emulation">PC-DOS 1.1</a>
+          <a href="https://github.com/tsupplis/msdos40-kernel">MS-DOS 4.01N</a>
+        </div>
+      </div>
+      <div>
+        <h3>Write software</h3>
+        <div class="pointers">
+          <a href="https://github.com/tsupplis/cpm86-crossdev#using-the-tools">Cross-development tools</a>
+          <a href="https://github.com/tsupplis/cpm86-hacking">Examples and libraries for CP/M-86</a>
+          <a href="https://github.com/tsupplis/cpm86-msbasic">BASIC for CP/M-86 and DOS</a>
+        </div>
+      </div>
+    </nav>
+    <section id="timeline">
       <h2>Timeline of OSes</h2>
       <ul class="timeline">
         <li><strong>1970s</strong> CP/M gives 8080 programs a common way to work with files and disks.</li>
@@ -212,10 +380,11 @@ HELLO</pre>
           machine.focus()
         }
         document.getElementById('cpm-live').hidden = false
+        document.querySelector('.contents .try').hidden = false
       </script>
     </section>
-    <section>
-      <h2>OS screenshots</h2>
+    <section id="screenshots">
+      <h2>OS screenshots <span class="count">18 images</span></h2>
       <div class="gallery">
         <figure>
           <a href="images/ccpm86-kernel-windows.png" aria-label="View full-size Console windows screenshot"><img loading="lazy" src="images/ccpm86-kernel-windows.png" alt="Overlapping virtual consoles"></a>
@@ -304,7 +473,7 @@ HELLO</pre>
         </div>
         <div>
           <dt><a class="project-website" href="http://www.hampa.ch/pce/pce-ibmpc.html">pce/ibmpc</a></dt>
-          <dd>Hampa Hug’s IBM PC emulator runs CP/M-86 and DOS.</dd>
+          <dd>Hampa Hug’s PCE emulates an IBM PC or XT down to its processor, peripherals and disk controllers. Boot an original operating system from a floppy image and watch it take control of the machine. The live CP/M-86 demonstration on this page uses its browser port.</dd>
         </div>
         <div>
           <dt><a href="https://gitlab.com/gbrein/tnylpo">tnylpo</a></dt>
@@ -316,57 +485,66 @@ HELLO</pre>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/pce-286">PCE-286</a></dt>
-          <dd>This fork of Hampa Hug’s PCE adds IBM PC/AT and 80286, x87, V20/V30, upd9002 emulations.</dd>
+          <dd>This extension of Hampa Hug’s PCE emulates the IBM PC/AT, including 80286 protected mode and x87 math coprocessors. Choose a NEC V20 or V30 to run 8080 code on an emulated XT, or try the experimental µPD9002 emulation for its Z80 mode.</dd>
         </div>
       </dl>
     </section>
-    <section>
+    <section id="projects">
       <h2>Project repositories</h2>
       <h3>Operating systems</h3>
       <div class="os-lineages">
-        <ol class="os-lineage" role="list" aria-label="CP/M lineage">
-          <li><a href="https://github.com/tsupplis/cpm80-kernel">CP/M-80 2.2</a></li>
-          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/cpm86-kernel">CP/M-86 and CP/M-816 1.1</a></li>
-          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/ccpm86-kernel">Concurrent CP/M-86 and Concurrent CP/M-816 3.1</a></li>
-          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/cdos41-kernel">Concurrent DOS 4.1</a></li>
-        </ol>
-        <ol class="os-lineage" role="list" aria-label="MP/M lineage">
-          <li><a href="https://github.com/tsupplis/cpm80-kernel">CP/M-80 2.2</a></li>
-          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/mpm80-kernel">MP/M-80 II 2.0</a></li>
-        </ol>
-        <ol class="os-lineage" role="list" aria-label="DOS lineage">
-          <li><a href="https://github.com/tsupplis/pcdos11-hacking">PC-DOS 1.1</a></li>
-          <li><span aria-hidden="true">→</span> <a href="https://github.com/tsupplis/msdos40-kernel">MS-DOS 4.01</a></li>
-        </ol>
+        <ul class="family" role="list" aria-label="CP/M and MP/M lineage">
+          <li><a href="https://github.com/tsupplis/cpm80-kernel">CP/M-80 2.2</a>
+            <ul role="list">
+              <li><a href="https://github.com/tsupplis/mpm80-kernel">MP/M-80 II 2.0</a></li>
+              <li><a href="https://github.com/tsupplis/cpm86-kernel">CP/M-86 and CP/M-816 1.1</a>
+                <ul role="list">
+                  <li><a href="https://github.com/tsupplis/ccpm86-kernel">Concurrent CP/M-86 and Concurrent CP/M-816 3.1</a>
+                    <ul role="list">
+                      <li><a href="https://github.com/tsupplis/cdos41-kernel">Concurrent DOS 4.1</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="family" role="list" aria-label="DOS lineage">
+          <li><a href="https://github.com/tsupplis/pcdos11-hacking">PC-DOS 1.1</a>
+            <ul role="list">
+              <li><a href="https://github.com/tsupplis/msdos40-kernel">MS-DOS 4.01</a></li>
+            </ul>
+          </li>
+        </ul>
       </div>
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-kernel">cpm86-kernel</a></dt>
-          <dd>This rebuild of CP/M-86 1.1 brings Y2K fixes to the IBM PC and XT. On a V20 or V30, the CP/M-816 variant also runs 8-bit CP/M programs.</dd>
+          <dd>CP/M-86 was Digital Research’s 16-bit successor to CP/M-80 and an early alternative to PC DOS on the IBM PC. This project rebuilds CP/M-86 1.1 from source and adds support for larger floppies, command-line editing and Y2K fixes. Its CP/M-816 variant lets 8-bit and 16-bit CP/M applications share the same operating system on a NEC V20 or V30.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm80-kernel">cpm80-kernel</a></dt>
-          <dd>This companion to CP/M-86 1.1 boots standalone CP/M-80 2.2 on IBM PC compatibles with a NEC V20 or V30. It supports floppies and existing CP/M-86 hard-disk volumes. An optional boot selector lets you dual-boot with your own CP/M-86 1.1 kernel.</dd>
+          <dd>What would an IBM PC running 8-bit CP/M look like? This port boots CP/M 2.2 directly in the 8080 mode of a NEC V20 or V30, using the PC’s keyboard, display and disks. It can share a disk with CP/M-86, and an optional boot selector lets you choose between the two systems at startup.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/mpm80-kernel">mpm80-kernel</a></dt>
-          <dd>MP/M-80 II 2.0 boots on an IBM PC or XT in the 8080 mode of a NEC V20 or V30. This port currently supports one console and one unbanked user segment. The kernel and all 28 commands build from source.</dd>
+          <dd>MP/M II was Digital Research’s multiuser, multitasking counterpart to CP/M. It let several people share an 8-bit computer, each working at a separate terminal. This experimental port brings MP/M-80 II 2.0 to the IBM PC and XT by mapping its memory banks onto PC memory segments and using the NEC V20 or V30’s 8080 mode. Leave a file open in EDIX, press <kbd>Ctrl+Alt+2</kbd> to work at the other console, then press <kbd>Ctrl+Alt+1</kbd> to return to your edits.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/ccpm86-kernel">ccpm86-kernel</a></dt>
-          <dd>On a NEC V20 or V30, Concurrent CP/M-86 3.1 boots as Concurrent CP/M-816 and runs 8080 CP/M programs alongside native CP/M-86 commands. Separately, the PC-MODE edition adds support for DOS programs on the 8086, 8088, V20, and V30.</dd>
+          <dd>Concurrent CP/M-86 brought multitasking to the IBM PC. You could switch between virtual consoles while programs kept running in the background. On a NEC V20 or V30, this rebuild of version 3.1 boots as Concurrent CP/M-816 and runs 8-bit CP/M programs alongside native 16-bit applications. The PC-MODE edition also runs compatible DOS programs.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cdos41-kernel">cdos41-kernel</a></dt>
-          <dd>This project reconstructs Concurrent DOS from the 4.1 OEM sources and combines fixes from the European 4.11 release with further repairs and enhancements. It reads both CP/M and DOS floppies, and on a NEC V20 or V30 its <code>RUN80</code> command runs 8080 CP/M programs alongside native and DOS applications.</dd>
+          <dd>Concurrent DOS grew out of Concurrent CP/M-86 as Digital Research adapted its multitasking operating system to a world increasingly dominated by DOS. This reconstruction starts with the surviving 4.1 OEM sources and incorporates corrections from the European 4.11 release. On a NEC V20 or V30, you can run CP/M-80, CP/M-86 and DOS applications concurrently on the same machine.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/pcdos11-hacking">pcdos11-hacking</a></dt>
-          <dd>Boot a rebuilt copy of IBM PC DOS 1.1 or Microsoft DOS 1.25 and explore the source behind the command prompt. Also provided, a STievie derived screen editor and a reconstituted Microsoft Basic 5. A separate Turbo Pascal disk lets you try Borland’s early compiler.</dd>
+          <dd>Explore the beginnings of DOS on the IBM PC. This project rebuilds IBM PC DOS 1.1 and MS-DOS 1.25 from a shared source tree, including utilities reconstructed to reproduce the original binaries byte for byte. Follow a command from the prompt into the kernel, experiment with the boot process, or try a full-screen editor and Microsoft BASIC on a DOS system from 1982.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/msdos40-kernel">msdos40-kernel</a></dt>
-          <dd>MS-DOS 4.01N is built on Unix with the original MS-DOS 4.01 tools and recreates features from MS-DOS 5.0, including a full implementation of himem.sys, a reconstituted GW BASIC 3.23 and a fully fledged editor derived from Kilo.</dd>
+          <dd>How far can Microsoft’s published MS-DOS 4.01 sources be taken? MS-DOS 4.01N rebuilds the system on Unix with its original development tools and adds features familiar from later DOS releases, including extended memory management, upper memory blocks, command recall and a full-screen editor. The rebuilt system can run Windows 3.1 in Standard and 386 Enhanced modes on an emulated 486.</dd>
         </div>
       </dl>
       <h3>Development tools</h3>
@@ -377,15 +555,15 @@ HELLO</pre>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/devel/figforth">fig-forth</a></dt>
-          <dd>Native fig-FORTH 1.0 in <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> stores Forth screens in block files. Start with the example screens in <code>DEMO.BLK</code>.</dd>
+          <dd>Forth lets you extend the language as you program. Define a new word, try it immediately and use it to build the next one. The native 8086 port of fig-FORTH 1.0 in <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> fits the interpreter, compiler and dictionary into a single 64 KB segment under CP/M-86.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/devel/focal">focal</a></dt>
-          <dd>The FOCAL-81 interpreter in <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> includes programs for the queens puzzle and a prime sieve.</dd>
+          <dd>FOCAL was an interactive programming language developed for DEC minicomputers. The port of Dave Conroy’s FOCAL-81 in <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> brings it to CP/M-86 and early DOS. Try solving the eight queens puzzle or generating prime numbers in a language originally designed for machines with very little memory.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/devel/xlisp">xlisp</a></dt>
-          <dd>Run David Betz’s Lisp interpreter from <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> and try the included <code>DEMO.LSP</code>.</dd>
+          <dd>David Betz’s XLISP brought Lisp and object-oriented programming to small computers. The CP/M-86 port in <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> lets you experiment interactively with lists, recursion, classes and objects. The supplied examples range from Fibonacci numbers to programmable turtles.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/msdos40-kernel/tree/main/gwbasic">gwbasic 4.01N</a></dt>
@@ -397,11 +575,11 @@ HELLO</pre>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/devel/yacc">yacc</a></dt>
-          <dd>Generate a C parser from a grammar on CP/M-86 with a port of the classic Unix parser generator. Part of <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a>.</dd>
+          <dd>Describe the grammar of a programming language and let Yacc generate the C code that recognises it. The CP/M-86 port in <a href="https://github.com/tsupplis/cpm86-ports">cpm86-ports</a> carries its own parser template inside the executable. The calculator example shows how a few grammar rules give multiplication precedence over addition.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/devel/lex">lex</a></dt>
-          <dd>Generate a C scanner from a Lex specification on CP/M-86. The calculator example shows how the scanner passes tokens to a parser generated by Yacc.</dd>
+          <dd>Lex turns patterns into a C program that recognises the individual elements of a language. In the calculator example, Lex identifies numbers and operators while Yacc works out what the expression means. Together they turn <code>2+3*4</code> into <code>14</code>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/zxcc-htc">zxcc-htc</a></dt>
@@ -417,7 +595,7 @@ HELLO</pre>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/aztec43/acc.md">aztec c 4.3 compiler</a></dt>
-          <dd>Part of <a href="https://github.com/tsupplis/cpm86-crossdev">cpm86-crossdev</a>, the <code>acc</code> driver compiles, assembles, and links C programs for CP/M-86 and DOS. It runs on Unix through emu2 and on DOS 2.x. <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/aztec43/clib-ref.md">C library reference</a>.</dd>
+          <dd>Compile the same C source for CP/M-86, PC DOS 1.1 or DOS 2.x. The Aztec C 4.3 driver in <a href="https://github.com/tsupplis/cpm86-crossdev">cpm86-crossdev</a> coordinates compilation, assembly and linking in a single <code>acc</code> command. It runs on Unix through emu2 and on DOS 2.x. <a href="https://github.com/tsupplis/cpm86-crossdev/blob/main/docs/aztec43/clib-ref.md">C library reference</a>.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-hacking">cpm86-hacking</a></dt>
@@ -425,7 +603,7 @@ HELLO</pre>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-hacking/blob/master/api.md">util.lib</a></dt>
-          <dd>A C library for CP/M-86 programs with helpers for BDOS calls, console I/O, directory access, graphics, and command chaining. The API reference lists the headers and function signatures, including routines for working with CMD segments. <a href="https://github.com/tsupplis/cpm86-hacking">cpm86-hacking</a>.</dd>
+          <dd>A C programmer’s toolbox for CP/M-86. Read a directory, draw on the screen, exchange messages between processes or arrange for another program to run when yours finishes. The library in <a href="https://github.com/tsupplis/cpm86-hacking">cpm86-hacking</a> handles the underlying BDOS calls and the conventions of CP/M-86’s segmented memory model.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-cmdtools">cpm86-cmdtools</a></dt>
@@ -433,14 +611,14 @@ HELLO</pre>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-make">cpm86-make</a></dt>
-          <dd>Run incremental builds on CP/M-86 1.1, Concurrent CP/M-86, and Concurrent DOS 4.1. The tool queues commands through SUBMIT on CP/M-86 1.1 and launches them directly on the concurrent systems.</dd>
+          <dd>How do you implement Make on an operating system without file timestamps, subprocesses or command exit codes? This project gives CP/M-86 1.1 incremental builds by maintaining its own timestamp database and using SUBMIT to execute build commands. On Concurrent CP/M-86 and Concurrent DOS it uses native process management.</dd>
         </div>
       </dl>
       <h3>Applications and examples</h3>
       <dl>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/prod/edix">edix</a></dt>
-          <dd>edix is a full-screen text editor for CP/M-86 with text selection, cut and paste, search and replace, and undo. The family also includes <a href="https://github.com/tsupplis/cpm80-kernel/tree/main/commands/edix">edix for CP/M-80</a> and <a href="https://github.com/tsupplis/msdos40-kernel/tree/main/edit">edit for DOS</a>. Both CP/M-86 edix and DOS edit derive from Kilo. The CP/M-80 editor was written from scratch in PL/M. The DOS editor uses the PC BIOS for keyboard input and display, and offers keyboard help with F1.</dd>
+          <dd>Edit a source file on a CP/M machine with familiar cursor movement, selection, cut and paste, search and undo. The 8-bit <a href="https://github.com/tsupplis/cpm80-kernel/tree/main/commands/edix">edix for CP/M-80</a> recreates the editing experience from scratch in PL/M-80. The CP/M-86 editor and <a href="https://github.com/tsupplis/msdos40-kernel/tree/main/edit">edit for DOS</a> both descend from Salvatore Sanfilippo’s Kilo.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-ports/tree/main/prod/sheet">sheet</a></dt>
@@ -464,11 +642,11 @@ HELLO</pre>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-vi">cpm86-vi</a></dt>
-          <dd>Tim Thompson’s STevie brings full-screen vi editing to CP/M-86 and PC DOS 1.1. On an IBM-compatible PC, the port can drive the display directly through the BIOS.</dd>
+          <dd>Early CP/M-86 and PC DOS relied on line editors such as ED and EDLIN. This port of Tim Thompson’s STevie brings the familiar commands and full-screen editing of Unix vi to both systems, even on PC DOS 1.1, before the arrival of ANSI.SYS.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-msbasic">cpm86-msbasic</a></dt>
-          <dd>MBASIC 5.50B recreates text-mode Microsoft BASIC-86 from the published 1983 GW-BASIC sources. The same source builds interpreters for CP/M-86 and early DOS so you can run the included games or type in your own programs.</dd>
+          <dd>Microsoft published the assembly sources for GW-BASIC in 2020. Could they be used to bring back its earlier, text-only relative? MBASIC 5.50B reconstructs Microsoft BASIC-86 for CP/M-86 and early DOS. The same source also produces a ROM-based interpreter for the IBM PC.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm86-menu">cpm86-menu</a></dt>
@@ -848,5 +1026,54 @@ HELLO</pre>
       </dl>
     </section>
   </main>
+  <dialog aria-label="Screenshot viewer">
+    <img alt="">
+    <footer>
+      <output aria-live="polite"></output>
+      <button type="button" id="prev">Previous</button>
+      <button type="button" id="next">Next</button>
+      <button type="button" id="close">Close</button>
+    </footer>
+  </dialog>
+  <script>
+    const more = document.querySelector('.contents button')
+    more.hidden = false
+    function setMenu(open) { more.setAttribute('aria-expanded', String(open)) }
+    more.onclick = () => setMenu(more.getAttribute('aria-expanded') !== 'true')
+    document.addEventListener('click', event => {
+      if (event.target !== more) setMenu(false)
+    })
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && more.getAttribute('aria-expanded') === 'true') {
+        setMenu(false)
+        more.focus()
+      }
+    })
+    const viewer = document.querySelector('dialog')
+    const shots = [...document.querySelectorAll('#screenshots figure a')]
+    let current = 0
+    function displayShot(index) {
+      current = (index + shots.length) % shots.length
+      const link = shots[current]
+      const img = viewer.querySelector('img')
+      img.src = link.href
+      img.alt = link.querySelector('img').alt
+      viewer.querySelector('output').textContent =
+        (current + 1) + ' / ' + shots.length + '   ' + link.nextElementSibling.textContent
+    }
+    shots.forEach((link, index) => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return
+      event.preventDefault()
+      displayShot(index)
+      viewer.showModal()
+    }))
+    viewer.querySelector('#prev').onclick = () => displayShot(current - 1)
+    viewer.querySelector('#next').onclick = () => displayShot(current + 1)
+    viewer.querySelector('#close').onclick = () => viewer.close()
+    viewer.onkeydown = event => {
+      if (event.key === 'ArrowLeft') displayShot(current - 1)
+      if (event.key === 'ArrowRight') displayShot(current + 1)
+    }
+  </script>
 </body>
 </html>
