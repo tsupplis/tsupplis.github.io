@@ -31,6 +31,8 @@
 <script src="keyboard.js"></script>
 <script src="pcejs-ibmpc.umd.js"></script>
 <script>
+  // SDL cancels the default mousedown action, including focus after a click outside the frame.
+  canvas.addEventListener('mousedown', () => canvas.focus({ preventScroll: true }))
   connectKeyboard(keyboard, canvas)
   PCEJSIBMPC({
     canvas,
