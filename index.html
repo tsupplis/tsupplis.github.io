@@ -174,7 +174,7 @@
     .pointers a::after { content: '↗'; margin-left: auto; color: #979792; }
     .pointers a:hover::after { color: inherit; }
 
-    .timeline { display: grid; grid-template-columns: repeat(5, 1fr);
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 0; margin: 2.3rem 0 0; list-style: none; }
     .timeline li { position: relative; padding: 1.35rem 1.4rem 0 0;
       color: var(--secondary); line-height: 1.5; font-size: .97rem; }
@@ -326,7 +326,6 @@
       <h2>Timeline of OSes</h2>
       <ul class="timeline">
         <li><strong>1970s</strong> CP/M gives 8080 programs a common way to work with files and disks.</li>
-        <li><strong>1981</strong> MP/M-80 II 2.0 lets several users share one 8-bit computer from separate terminals.</li>
         <li><strong>Early 1980s</strong> CP/M-86 and PC DOS bring two different command prompts to the IBM PC.</li>
         <li><strong>Mid-1980s</strong> Concurrent CP/M and Concurrent DOS let one PC run several programs at once.</li>
         <li><strong>1988</strong> MS-DOS 4.0 brings a menu-driven DOS Shell to the command-line world.</li>
@@ -489,10 +488,9 @@ HELLO</pre>
       <h2>Project repositories</h2>
       <h3>Operating systems</h3>
       <div class="os-lineages">
-        <ul class="family" role="list" aria-label="CP/M and MP/M lineage">
+        <ul class="family" role="list" aria-label="CP/M lineage">
           <li><a href="https://github.com/tsupplis/cpm80-kernel">CP/M-80 2.2</a>
             <ul role="list">
-              <li><a href="https://github.com/tsupplis/mpm80-kernel">MP/M-80 II 2.0</a></li>
               <li><a href="https://github.com/tsupplis/cpm86-kernel">CP/M-86 and CP/M-816 1.1</a>
                 <ul role="list">
                   <li><a href="https://github.com/tsupplis/ccpm86-kernel">Concurrent CP/M-86 and Concurrent CP/M-816 3.1</a>
@@ -521,10 +519,6 @@ HELLO</pre>
         <div>
           <dt><a href="https://github.com/tsupplis/cpm80-kernel">cpm80-kernel</a></dt>
           <dd>What would an IBM PC running 8-bit CP/M look like? This port boots CP/M 2.2 directly in the 8080 mode of a NEC V20 or V30, using the PC’s keyboard, display and disks. It can share a disk with CP/M-86, and an optional boot selector lets you choose between the two systems at startup.</dd>
-        </div>
-        <div>
-          <dt><a href="https://github.com/tsupplis/mpm80-kernel">mpm80-kernel</a></dt>
-          <dd>MP/M II was Digital Research’s multiuser, multitasking counterpart to CP/M. It let several people share an 8-bit computer, each working at a separate terminal. This experimental port brings MP/M-80 II 2.0 to the IBM PC and XT by mapping its memory banks onto PC memory segments and using the NEC V20 or V30’s 8080 mode. Leave a file open in EDIX, press <kbd>Ctrl+Alt+2</kbd> to work at the other console, then press <kbd>Ctrl+Alt+1</kbd> to return to your edits.</dd>
         </div>
         <div>
           <dt><a href="https://github.com/tsupplis/ccpm86-kernel">ccpm86-kernel</a></dt>
